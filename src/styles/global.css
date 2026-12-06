@@ -36,12 +36,16 @@
   --color-muted: var(--muted);
 }
 
-html { background: var(--bg); color: var(--fg); }
-body { @apply font-sans antialiased leading-relaxed; }
-a { @apply underline decoration-rule underline-offset-4 hover:decoration-accent; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.eyebrow { @apply font-mono text-xs uppercase tracking-widest text-muted; }
-.h2 { @apply font-serif text-2xl font-semibold mb-6 pb-2 border-b border-rule; }
+@layer base {
+  html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; }
+  body { @apply font-sans antialiased leading-relaxed; }
+  a { @apply underline decoration-rule underline-offset-4 hover:decoration-accent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+@layer components {
+  .eyebrow { @apply font-mono text-xs uppercase tracking-widest text-muted; }
+  .h2 { @apply font-serif text-2xl font-semibold mb-6 pb-2 border-b border-rule; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

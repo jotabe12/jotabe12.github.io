@@ -12,6 +12,11 @@ export const ui = {
     'hero.summary':
       'Estudiante de Ciencias de la Computación en la UPC. Construyo sistemas de datos de punta a punta —de la ingesta concurrente al modelo y su API— y tengo experiencia en operaciones de TI para clientes de banca y seguros.',
     'projects.title': 'Proyectos',
+    'hero.available': 'Disponible para prácticas pre-profesionales',
+    'hero.cta': 'Ver proyectos',
+    'hero.impact': 'Impacto en cifras',
+    'projects.featured': 'Proyectos destacados',
+    'projects.all.title': 'Todos los proyectos',
     'projects.filter': 'Filtrar por línea',
     'projects.all': 'Todos',
     'projects.year': 'Periodo',
@@ -65,6 +70,11 @@ export const ui = {
     'hero.summary':
       'Computer Science student at UPC (Lima, Peru). I build end-to-end data systems — from concurrent ingestion to the model and its API — and I have IT operations experience serving banking and insurance clients.',
     'projects.title': 'Projects',
+    'hero.available': 'Open to internships',
+    'hero.cta': 'See projects',
+    'hero.impact': 'Impact in numbers',
+    'projects.featured': 'Featured projects',
+    'projects.all.title': 'All projects',
     'projects.filter': 'Filter by track',
     'projects.all': 'All',
     'projects.year': 'Term',

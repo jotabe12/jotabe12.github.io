@@ -15,6 +15,14 @@ export const facts = {
   en: ['UPC · expected graduation 12/2027', 'Top third of class 2025-1 & 2026-1', 'English C1', 'Lima, Peru'],
 };
 
+// Cifras de impacto del hero (todas con fuente en CONTEXTO_PARA_CV, secciones 5.1 y 10)
+export const highlights = [
+  { value: '1.98 M', label: { es: 'denuncias procesadas con un Random Forest distribuido en Go', en: 'police reports processed by a distributed Random Forest in Go' }, href: 'sidpol' },
+  { value: '25.18×', label: { es: 'speedup de entrenamiento en 3 nodos', en: 'training speedup across 3 nodes' }, href: 'sidpol' },
+  { value: '97 %', label: { es: 'recall de stock crítico para un albergue de niños con cáncer', en: 'critical-stock recall for a children’s cancer shelter' }, href: 'aldimi' },
+  { value: '1,000+', label: { es: 'campañas automatizadas para banca y seguros', en: 'automated campaigns for banking and insurance' }, href: null },
+];
+
 export const experience = [
   {
     org: 'Enotria S.A.',
