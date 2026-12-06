@@ -147,8 +147,8 @@
     "course": "Machine Learning (1ACC0057), UPC",
     "context": "academico",
     "role": {
-      "es": "EDA, preprocesamiento, entrenamiento y evaluación de los 6 modelos y exportación a ONNX.",
-      "en": "EDA, preprocessing, training and evaluation of the 6 models, and ONNX export."
+      "es": "Datos, EDA e insights, metodología y sustento de resultados; apoyo en la migración a la app web.",
+      "en": "Data, EDA and insights, methodology and results justification; helped migrate to the web app."
     },
     "problem": {
       "es": "El Albergue Divina Misericordia planea pasar de ~50 a 100 familias y necesitaba reemplazar el triaje empírico y el control de inventario en papel.",
@@ -255,8 +255,8 @@
       ]
     },
     "role": {
-      "es": "Coautor del modelo y del informe.",
-      "en": "Co-author of the model and report."
+      "es": "Datos (recopilación y preparación), evaluación comparativa de modelos, QA y pruebas en vivo.",
+      "en": "Data (collection and preparation), comparative model evaluation, QA and live testing."
     },
     "problem": {
       "es": "Separar plásticos reciclables (PET, PE, PC, PP, PS) de forma automática, con la meta de un dispositivo portátil que funcione en condiciones reales.",
