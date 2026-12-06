@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StatusTag from '../components/StatusTag.astro';
-import { t, projectUrl, type Lang } from '../i18n/ui';
+import PipelineFig from '../components/PipelineFig.astro';
+import { t, projectUrl, ticker, type Lang } from '../i18n/ui';
 import { TRACKS } from '../content.config';
 import { profile, facts, highlights, experience, education, certifications, skills } from '../data/profile';
 
@@ -11,61 +12,77 @@ const { lang } = Astro.props;
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.slice(0, 3);
 const alt = lang === 'es' ? '/en/' : '/';
+const nameA = profile.name.split(' ').slice(0, 2).join(' ');
+const nameB = profile.name.split(' ').slice(2).join(' ');
+const words = [...ticker[lang], ticker[lang][0]];
+const stackAll = skills.flatMap((s) => s.items);
 const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${profile.name} — Data, AI & software`;
 ---
 <Base lang={lang} title={title} description={t(lang, 'hero.summary')} alt={alt}>
-  <section class="mb-14">
-    <p class="eyebrow mb-4 flex items-center gap-2">
-      <span class="inline-block size-2 rounded-full bg-accent animate-pulse" aria-hidden="true"></span>{t(lang, 'hero.available')}
+  <section class="hero relative -mx-5 px-5 pt-2 pb-12 mb-12 grid gap-10 md:grid-cols-[1fr_300px] items-center" data-spot>
+   <div>
+    <p class="eyebrow mb-5 flex items-center gap-2">
+      <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full rounded-full bg-signal opacity-70 animate-ping"></span><span class="relative inline-flex size-2 rounded-full bg-signal"></span></span>{t(lang, 'hero.available')}
     </p>
-    <h1 class="font-serif text-5xl sm:text-6xl font-semibold leading-[1.05] mb-3 tracking-tight">{profile.name}</h1>
-    <p class="font-mono text-sm text-accent mb-6">{t(lang, 'hero.role')}</p>
-    <p class="text-xl max-w-2xl mb-6 leading-snug">{t(lang, 'hero.summary')}</p>
+    <h1 class="font-serif text-5xl sm:text-7xl font-semibold leading-[0.95] mb-5 tracking-tight">{nameA}<br /><em class="font-normal text-accent">{nameB}</em></h1>
+    <p class="font-mono text-xs text-muted uppercase tracking-widest mb-3">{t(lang, 'hero.role')}</p>
+    <p class="font-mono text-sm mb-6 flex flex-wrap gap-x-2">
+      <span class="sr-only">{t(lang, 'hero.builds')}: {ticker[lang].join(', ')}.</span>
+      <span aria-hidden="true">{t(lang, 'hero.builds')}</span>
+      <span class="ticker text-accent font-medium" aria-hidden="true"><span>{words.map((w) => <span>{w}<span class="text-signal">_</span></span>)}</span></span>
+    </p>
+    <p class="text-lg sm:text-xl max-w-2xl mb-6 leading-snug">{t(lang, 'hero.summary')}</p>
     <ul class="font-mono text-xs text-muted flex flex-wrap gap-x-5 gap-y-1 mb-8">
       {facts[lang].map((f) => <li>{f}</li>)}
     </ul>
     <p class="flex flex-wrap gap-3 text-sm">
-      <a href="#proyectos" class="no-underline bg-accent text-bg px-4 py-2 font-medium hover:opacity-90">{t(lang, 'hero.cta')}</a>
+      <a href="#destacados" class="group no-underline bg-accent text-bg px-4 py-2 font-medium hover:opacity-90">{t(lang, 'hero.cta')} <span class="inline-block transition-transform group-hover:translate-y-0.5">↓</span></a>
       <a href={`mailto:${profile.email}`} class="no-underline border border-fg px-4 py-2 hover:border-accent hover:text-accent">{t(lang, 'nav.contact')}</a>
       <a href={profile.github} class="no-underline border border-rule px-4 py-2 hover:border-accent">GitHub</a>
       <a href={profile.linkedin} class="no-underline border border-rule px-4 py-2 hover:border-accent">LinkedIn</a>
     </p>
+   </div>
+   <PipelineFig lang={lang} />
   </section>
 
-  <section aria-label={t(lang, 'hero.impact')} class="mb-16 grid grid-cols-2 lg:grid-cols-4 border-y border-rule">
+  <section aria-label={t(lang, 'hero.impact')} class="reveal mb-16 grid grid-cols-2 lg:grid-cols-4 border-y border-rule">
     {highlights.map((h, i) => {
       const inner = (
         <>
-          <span class="block font-serif text-4xl font-semibold text-accent">{h.value}</span>
+          <span class="block font-serif text-4xl sm:text-5xl font-semibold text-accent tabular-nums" data-count>{h.value}</span>
           <span class="block text-xs text-muted mt-1 leading-snug">{h.label[lang]}</span>
         </>
       );
       const cls = `py-5 px-4 ${i % 2 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-rule`;
-      return h.href ? <a href={projectUrl(lang, h.href)} class={`${cls} no-underline hover:bg-rule/30`}>{inner}</a> : <div class={cls}>{inner}</div>;
+      return h.href ? <a href={projectUrl(lang, h.href)} class={`${cls} no-underline transition-colors hover:bg-rule/30`}>{inner}</a> : <div class={cls}>{inner}</div>;
     })}
   </section>
 
-  <section class="mb-16">
+  <section id="destacados" class="reveal mb-14 scroll-mt-20">
     <h2 class="h2">{t(lang, 'projects.featured')}</h2>
     <div class="grid gap-6 md:grid-cols-3">
-      {featured.map((p) => (
-        <a href={projectUrl(lang, p.id)} class="group no-underline flex flex-col border border-rule p-5 hover:border-accent transition-colors">
-          <StatusTag lang={lang} status={p.data.status} />
+      {featured.map((p, i) => (
+        <a href={projectUrl(lang, p.id)} data-spot class="card group no-underline flex flex-col border border-rule bg-bg/60 p-5 hover:border-accent">
+          <span class="flex justify-between items-center"><StatusTag lang={lang} status={p.data.status} /><span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span></span>
           <h3 class="font-serif text-xl font-semibold mt-3 mb-2 group-hover:text-accent">{p.data.title[lang]}</h3>
           <p class="text-sm text-muted mb-4 flex-1">{p.data.tagline[lang]}</p>
           {p.data.metrics[0] && (
             <p class="border-t border-rule pt-3">
-              <span class="font-serif text-3xl font-semibold text-accent">{p.data.metrics[0].value}</span>
+              <span class="font-serif text-3xl font-semibold text-accent tabular-nums" data-count>{p.data.metrics[0].value}</span>
               <span class="block text-xs text-muted">{p.data.metrics[0].label[lang]}</span>
             </p>
           )}
-          <p class="font-mono text-[11px] text-muted mt-3">{p.data.stack.slice(0, 4).join(' · ')}</p>
+          <p class="font-mono text-[11px] text-muted mt-3 flex justify-between gap-2"><span>{p.data.stack.slice(0, 4).join(' · ')}</span><span class="text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></p>
         </a>
       ))}
     </div>
   </section>
 
-  <section id="proyectos" class="mb-16 scroll-mt-6">
+  <div class="marquee mb-16 border-y border-rule py-3 font-mono text-xs text-muted" aria-hidden="true">
+    <div>{[...stackAll, ...stackAll].map((x) => <span class="px-4 whitespace-nowrap">{x}<span class="text-signal pl-8">/</span></span>)}</div>
+  </div>
+
+  <section id="proyectos" class="reveal mb-16 scroll-mt-20">
     <h2 class="h2">{t(lang, 'projects.all.title')}</h2>
     <div role="group" aria-label={t(lang, 'projects.filter')} class="flex flex-wrap gap-2 mb-5 font-mono text-xs" id="filters" hidden>
       <button type="button" data-track="all" aria-pressed="true" class="border border-rule px-2 py-1 aria-pressed:border-accent aria-pressed:text-accent cursor-pointer">{t(lang, 'projects.all')}</button>
@@ -84,10 +101,10 @@ const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${pro
       </thead>
       <tbody>
         {projects.map((p) => (
-          <tr class="border-b border-rule align-top" data-tracks={p.data.tracks.join(' ')}>
+          <tr class="group border-b border-rule align-top transition-colors hover:bg-rule/25" data-tracks={p.data.tracks.join(' ')}>
             <td class="py-3 pr-4 font-mono text-xs text-muted whitespace-nowrap">{p.data.term}</td>
             <td class="py-3 pr-4">
-              <a href={projectUrl(lang, p.id)} class="font-medium">{p.data.title[lang]}</a>
+              <a href={projectUrl(lang, p.id)} class="font-medium group-hover:text-accent">{p.data.title[lang]}</a> <span class="inline-block text-accent opacity-0 -translate-x-1 transition group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">→</span>
               <p class="text-muted text-sm mt-1">{p.data.tagline[lang]}</p>
             </td>
             <td class="py-3 pr-4 text-xs text-muted hidden sm:table-cell">{p.data.tracks.map((tr) => t(lang, `track.${tr}`)).join(' · ')}</td>
@@ -98,7 +115,7 @@ const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${pro
     </table>
   </section>
 
-  <section id="experiencia" class="mb-16 scroll-mt-6">
+  <section id="experiencia" class="reveal mb-16 scroll-mt-20">
     <h2 class="h2">{t(lang, 'exp.title')}</h2>
     {experience.map((e) => (
       <article class="mb-8">
@@ -112,7 +129,7 @@ const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${pro
     ))}
   </section>
 
-  <section class="mb-16">
+  <section class="reveal mb-16">
     <h2 class="h2">{t(lang, 'edu.title')}</h2>
     <div class="flex flex-wrap justify-between gap-2">
       <h3 class="font-semibold">{education.degree[lang]} · {education.school}</h3>
@@ -124,7 +141,7 @@ const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${pro
     </ul>
   </section>
 
-  <section class="mb-16 grid gap-12 sm:grid-cols-2">
+  <section class="reveal mb-16 grid gap-12 sm:grid-cols-2">
     <div>
       <h2 class="h2">{t(lang, 'cert.title')}</h2>
       <ul class="space-y-3 text-sm">
@@ -143,11 +160,12 @@ const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${pro
     </div>
   </section>
 
-  <section id="contacto" class="scroll-mt-6">
+  <section id="contacto" class="reveal scroll-mt-20">
     <h2 class="h2">{t(lang, 'contact.title')}</h2>
-    <p class="mb-3">{t(lang, 'contact.text')}</p>
+    <p class="font-serif text-4xl sm:text-5xl font-semibold mb-3">{t(lang, 'contact.cta')}</p>
+    <p class="mb-5 text-muted">{t(lang, 'contact.text')}</p>
+    <p class="mb-5"><a href={`mailto:${profile.email}`} class="font-mono text-lg sm:text-2xl text-accent decoration-signal hover:decoration-accent">{profile.email} ↗</a></p>
     <p class="flex flex-wrap gap-5">
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
       <a href={profile.linkedin}>LinkedIn</a>
       <a href={profile.github}>GitHub</a>
     </p>

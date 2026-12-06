@@ -36,6 +36,7 @@ const h = home(lang);
     <meta name="theme-color" content="#1B365D" />
     <script is:inline>
       (() => {
+        document.documentElement.classList.add('js');
         const s = localStorage.getItem('theme');
         if (s === 'dark' || (!s && matchMedia('(prefers-color-scheme: dark)').matches))
           document.documentElement.classList.add('dark');
@@ -43,10 +44,11 @@ const h = home(lang);
     </script>
   </head>
   <body class="min-h-screen">
+    <div class="progress" aria-hidden="true"></div>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">Skip</a>
-    <header class="border-b border-rule">
-      <nav class="mx-auto max-w-4xl px-5 py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-        <a href={h} class="font-serif text-base font-semibold no-underline mr-auto">{profile.name}</a>
+    <header class="sticky top-0 z-40 border-b border-rule bg-bg/80 backdrop-blur-md">
+      <nav class="mx-auto max-w-5xl px-5 py-4 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-sm">
+        <a href={h} class="font-serif text-base font-semibold no-underline mr-auto"><span class="sm:hidden">JD Sánchez</span><span class="hidden sm:inline">{profile.name}</span></a>
         <a href={`${h}#proyectos`} class="no-underline hover:underline">{t(lang, 'nav.projects')}</a>
         <a href={`${h}#experiencia`} class="no-underline hover:underline">{t(lang, 'nav.experience')}</a>
         <a href={`${h}#contacto`} class="no-underline hover:underline">{t(lang, 'nav.contact')}</a>
@@ -56,11 +58,11 @@ const h = home(lang);
         </button>
       </nav>
     </header>
-    <main id="main" class="mx-auto max-w-4xl px-5 py-12">
+    <main id="main" class="mx-auto max-w-5xl px-5 py-12">
       <slot />
     </main>
     <footer class="border-t border-rule">
-      <div class="mx-auto max-w-4xl px-5 py-6 text-xs text-muted font-mono flex flex-wrap gap-4 justify-between">
+      <div class="mx-auto max-w-5xl px-5 py-6 text-xs text-muted font-mono flex flex-wrap gap-4 justify-between">
         <span>© {new Date().getFullYear()} {profile.name}</span>
         <a href="https://github.com/jotabe12/jotabe12.github.io">{t(lang, 'footer.built')}</a>
       </div>
@@ -73,6 +75,47 @@ const h = home(lang);
       document.querySelectorAll('[data-lang]').forEach((a) =>
         a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang)),
       );
+      (() => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Contador animado: anima la cifra ya escrita en el HTML (sin JS se ve la cifra final)
+        const count = (el) => {
+          const txt = el.textContent.trim();
+          const m = txt.match(/^([\d,]*\.?\d+)(.*)$/);
+          if (reduce || !m) return;
+          const raw = m[1], suf = m[2];
+          const dec = (raw.split('.')[1] || '').length;
+          const comma = raw.includes(',');
+          const target = parseFloat(raw.replace(/,/g, ''));
+          const t0 = performance.now(), dur = 1400;
+          const fmt = (v) => (comma ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + suf;
+          const step = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            el.textContent = p < 1 ? fmt(target * (1 - Math.pow(1 - p, 3))) : txt;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        const els = document.querySelectorAll('.reveal, [data-count]');
+        if (!('IntersectionObserver' in window)) return els.forEach((el) => el.classList.add('in'));
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('in');
+            if (e.target.hasAttribute('data-count')) count(e.target);
+            io.unobserve(e.target);
+          }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+        // Foco que sigue al cursor en el hero y las tarjetas
+        document.querySelectorAll('[data-spot]').forEach((el) =>
+          el.addEventListener('pointermove', (ev) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', ev.clientX - r.left + 'px');
+            el.style.setProperty('--my', ev.clientY - r.top + 'px');
+          }),
+        );
+        if (reduce) document.querySelectorAll('svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
+      })();
     </script>
   </body>
 </html>

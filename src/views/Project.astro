@@ -25,12 +25,12 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
   </dl>
 
   {p.metrics.length > 0 && (
-    <section class="mb-12">
+    <section class="reveal mb-12">
       <h2 class="h2">{t(lang, 'p.metrics')}</h2>
       <div class="grid sm:grid-cols-2 gap-8">
         {p.metrics.map((m) => (
           <div>
-            <p class="font-serif text-4xl font-semibold text-accent">{m.value}</p>
+            <p class="font-serif text-4xl font-semibold text-accent tabular-nums" data-count>{m.value}</p>
             <p class="text-sm">{m.label[lang]}{m.baseline && <span class="text-muted"> · {t(lang, 'p.vs')} {m.baseline[lang]}</span>}</p>
             <p class="font-mono text-[11px] text-muted mt-1">{t(lang, 'p.source')}: {m.source}</p>
           </div>
@@ -48,29 +48,29 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
     <aside class="mb-12 border-l-2 border-accent pl-4 text-sm"><p class="eyebrow mb-1">{t(lang, 'p.note')}</p><p>{p.note[lang]}</p></aside>
   )}
 
-  <section class="mb-12 grid gap-10 sm:grid-cols-2">
+  <section class="reveal mb-12 grid gap-10 sm:grid-cols-2">
     <div><h2 class="h2">{t(lang, 'p.problem')}</h2><p>{p.problem[lang]}</p></div>
     <div><h2 class="h2">{t(lang, 'p.approach')}</h2><p>{p.approach[lang]}</p></div>
   </section>
 
-  <section class="mb-12">
+  <section class="reveal mb-12">
     <h2 class="h2">{t(lang, 'p.contributions')}</h2>
     <ul class="list-disc pl-5 space-y-1">{p.contributions[lang].map((c) => <li>{c}</li>)}</ul>
   </section>
 
-  <section class="mb-12">
+  <section class="reveal mb-12">
     <h2 class="h2">{t(lang, 'p.stack')}</h2>
     <p class="font-mono text-sm leading-7">{p.stack.join(' · ')}</p>
   </section>
 
   {p.roadmap && (
-    <section class="mb-12">
+    <section class="reveal mb-12">
       <h2 class="h2">{t(lang, 'p.roadmap')}</h2>
       <ul class="list-disc pl-5 space-y-1">{p.roadmap.map((r) => <li>{r[lang]}</li>)}</ul>
     </section>
   )}
 
-  <section class="grid gap-10 sm:grid-cols-2">
+  <section class="reveal grid gap-10 sm:grid-cols-2">
     <div>
       <h2 class="h2">{t(lang, 'p.links')}</h2>
       {p.links.length > 0 ? (

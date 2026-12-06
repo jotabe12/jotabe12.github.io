@@ -205,7 +205,7 @@
       { "value": "0.5412", "label": { "es": "F1 macro", "en": "macro F1" }, "baseline": { "es": "meta 0.60, no alcanzada", "en": "target 0.60, not reached" }, "source": "Informe y notebook del TF (repo CC219)" }
     ],
     "stack": ["Python", "scikit-learn", "spaCy", "NLTK", "TF-IDF", "LinearSVC"],
-    "links": [{ "kind": "repo", "url": "https://github.com/JUANRV27/CC219-TF-2026-1-CC92" }]
+    "links": [{ "kind": "repo", "url": "https://github.com/JUANRV27/CC219-TF-2026-1-CC92" }, { "kind": "repo", "url": "https://github.com/jotabe12/nlp-movie-genres/tree/frontend-app", "label": "frontend-app" }]
   },
   {
     "id": "asclepius",

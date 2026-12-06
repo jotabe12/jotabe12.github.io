@@ -10,7 +10,10 @@ export const ui = {
     'lang.otherLabel': 'Read in English',
     'hero.role': 'Ciencias de la Computación · Data, IA y software',
     'hero.summary':
-      'Estudiante de Ciencias de la Computación en la UPC. Construyo sistemas de datos de punta a punta —de la ingesta concurrente al modelo y su API— y tengo experiencia en operaciones de TI para clientes de banca y seguros.',
+      'Estudiante de Ciencias de la Computación en la UPC. Convierto datos en productos: modelos de machine learning, visión por computadora y NLP, aplicaciones web y backends, con métricas verificables en cada proyecto. Además, tengo experiencia en operaciones de TI y QA para clientes de banca y seguros.',
+    'hero.builds': 'Construyo',
+    'hero.fig': 'Fig. 0 — De los datos al producto',
+    'contact.cta': '¿Conversamos?',
     'projects.title': 'Proyectos',
     'hero.available': 'Disponible para prácticas pre-profesionales',
     'hero.cta': 'Ver proyectos',
@@ -68,7 +71,10 @@ export const ui = {
     'lang.otherLabel': 'Leer en español',
     'hero.role': 'Computer Science · Data, AI and software',
     'hero.summary':
-      'Computer Science student at UPC (Lima, Peru). I build end-to-end data systems — from concurrent ingestion to the model and its API — and I have IT operations experience serving banking and insurance clients.',
+      'Computer Science student at UPC (Lima, Peru). I turn data into products: machine learning, computer vision and NLP models, web apps and backends — with verifiable metrics in every project. I also bring IT operations and QA experience serving banking and insurance clients.',
+    'hero.builds': 'I build',
+    'hero.fig': 'Fig. 0 — From data to product',
+    'contact.cta': "Let's talk",
     'projects.title': 'Projects',
     'hero.available': 'Open to internships',
     'hero.cta': 'See projects',
@@ -118,6 +124,16 @@ export const ui = {
     'notfound': 'Page not found.',
   },
 } as const;
+
+export const ticker = {
+  es: ['modelos de machine learning', 'visión por computadora y NLP', 'aplicaciones web y APIs', 'pipelines de datos y dashboards'],
+  en: ['machine learning models', 'computer vision & NLP', 'web apps & APIs', 'data pipelines & dashboards'],
+};
+
+export const fig = {
+  es: [['datos', 'CSV · SQL · imágenes'], ['modelo', 'RF · CNN · NLP'], ['API', 'REST · WebSocket'], ['producto', 'web · móvil · BI']],
+  en: [['data', 'CSV · SQL · images'], ['model', 'RF · CNN · NLP'], ['API', 'REST · WebSocket'], ['product', 'web · mobile · BI']],
+};
 
 export type Key = keyof (typeof ui)['es'];
 export const t = (lang: Lang, key: Key) => ui[lang][key];
