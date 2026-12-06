@@ -2,19 +2,35 @@
   {
     "id": "sidpol",
     "order": 1,
-    "title": { "es": "SIDPOL — Random Forest distribuido", "en": "SIDPOL — Distributed Random Forest" },
+    "title": {
+      "es": "SIDPOL — Random Forest distribuido",
+      "en": "SIDPOL — Distributed Random Forest"
+    },
     "tagline": {
       "es": "Pipeline concurrente en Go y Random Forest distribuido en 3 nodos para predecir la modalidad de 1,987,556 denuncias de Lima y Callao.",
       "en": "Concurrent Go pipeline and a Random Forest distributed over 3 nodes to predict the type of 1,987,556 police reports in Lima and Callao."
     },
     "status": "architecture",
     "evidence": 1,
-    "tracks": ["software", "ia-ds", "data-bi"],
+    "tracks": [
+      "software",
+      "ia-ds",
+      "data-bi"
+    ],
     "term": "2026-2",
     "course": "Programación Concurrente y Distribuida (CC65), UPC",
     "context": "academico",
-    "team": { "size": 3, "credits": ["KarimS21", "Tomás Pastor Salazar"] },
-    "role": { "es": "Autor principal del entregable final (24 de 38 commits).", "en": "Lead author of the final deliverable (24 of 38 commits)." },
+    "team": {
+      "size": 3,
+      "credits": [
+        "KarimS21",
+        "Tomás Pastor Salazar"
+      ]
+    },
+    "role": {
+      "es": "Autor principal del entregable final (24 de 38 commits).",
+      "en": "Lead author of the final deliverable (24 of 38 commits)."
+    },
     "problem": {
       "es": "Estimar la modalidad más probable de una denuncia por distrito y periodo para apoyar la planificación del patrullaje, con 7,509,690 denuncias nacionales (2018 – 2026) del SIDPOL-MININTER y población del INEI.",
       "en": "Estimate the most likely crime type per district and period to support patrol planning, using 7,509,690 national reports (2018 – 2026) from SIDPOL-MININTER and INEI population data."
@@ -40,33 +56,100 @@
       ]
     },
     "metrics": [
-      { "value": "49.10 %", "label": { "es": "exactitud en prueba 2026", "en": "accuracy on 2026 test set" }, "baseline": { "es": "38.82 % clase mayoritaria", "en": "38.82 % majority class" }, "source": "Informe TB2, repo SIDPOL (tb2/)" },
-      { "value": "88.32 %", "label": { "es": "exactitud top-3", "en": "top-3 accuracy" }, "source": "Informe TB2, repo SIDPOL (tb2/)" },
-      { "value": "25.18×", "label": { "es": "speedup de entrenamiento (3 nodos × 8 goroutines)", "en": "training speedup (3 nodes × 8 goroutines)" }, "baseline": { "es": "5,821 ms → 231 ms", "en": "5,821 ms → 231 ms" }, "source": "Informe TB2, repo SIDPOL (tb2/)" },
-      { "value": "7 ms", "label": { "es": "p95 con caché Redis, 100 clientes, 0 errores", "en": "p95 with Redis cache, 100 clients, 0 errors" }, "baseline": { "es": "59 ms sin caché", "en": "59 ms without cache" }, "source": "Pruebas de carga del TB2, repo SIDPOL" }
+      {
+        "value": "49.10 %",
+        "label": {
+          "es": "exactitud en prueba 2026",
+          "en": "accuracy on 2026 test set"
+        },
+        "baseline": {
+          "es": "38.82 % clase mayoritaria",
+          "en": "38.82 % majority class"
+        },
+        "source": "Informe TB2, repo SIDPOL (tb2/)"
+      },
+      {
+        "value": "88.32 %",
+        "label": {
+          "es": "exactitud top-3",
+          "en": "top-3 accuracy"
+        },
+        "source": "Informe TB2, repo SIDPOL (tb2/)"
+      },
+      {
+        "value": "25.18×",
+        "label": {
+          "es": "speedup de entrenamiento (3 nodos × 8 goroutines)",
+          "en": "training speedup (3 nodes × 8 goroutines)"
+        },
+        "baseline": {
+          "es": "5,821 ms → 231 ms",
+          "en": "5,821 ms → 231 ms"
+        },
+        "source": "Informe TB2, repo SIDPOL (tb2/)"
+      },
+      {
+        "value": "7 ms",
+        "label": {
+          "es": "p95 con caché Redis, 100 clientes, 0 errores",
+          "en": "p95 with Redis cache, 100 clients, 0 errors"
+        },
+        "baseline": {
+          "es": "59 ms sin caché",
+          "en": "59 ms without cache"
+        },
+        "source": "Pruebas de carga del TB2, repo SIDPOL"
+      }
     ],
     "note": {
       "es": "El modelo apenas supera la persistencia (49.02 %) y priorizar 10 distritos con él rinde igual que el ranking sin modelo (54.0 % vs 54.1 % de delitos de calle). Se reporta tal cual: el valor está en la ingeniería distribuida y en la evaluación honesta.",
       "en": "The model barely beats persistence (49.02 %), and prioritising 10 districts with it performs the same as the model-free ranking (54.0 % vs 54.1 % of street crime). Reported as is: the value lies in the distributed engineering and honest evaluation."
     },
-    "stack": ["Go", "goroutines", "channels", "Random Forest", "Docker Compose", "MongoDB", "Redis", "React", "nginx", "JWT", "WebSocket", "OpenAPI"],
-    "links": [{ "kind": "repo", "url": "https://github.com/jotabe12/CC65-TB2-Grupo3-RandomForest-Denuncias/tree/main/tb2" }]
+    "stack": [
+      "Go",
+      "goroutines",
+      "channels",
+      "Random Forest",
+      "Docker Compose",
+      "MongoDB",
+      "Redis",
+      "React",
+      "nginx",
+      "JWT",
+      "WebSocket",
+      "OpenAPI"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/CC65-TB2-Grupo3-RandomForest-Denuncias/tree/main/tb2"
+      }
+    ]
   },
   {
     "id": "aldimi",
     "order": 2,
-    "title": { "es": "ALDIMI Predict — ML para un albergue de niños con cáncer", "en": "ALDIMI Predict — ML for a children's cancer shelter" },
+    "title": {
+      "es": "ALDIMI Predict — ML para un albergue de niños con cáncer",
+      "en": "ALDIMI Predict — ML for a children's cancer shelter"
+    },
     "tagline": {
       "es": "Seis modelos de prioridad de atención, stock crítico, demanda y donaciones, con pruebas anti-fuga y exportación a ONNX servida desde Rust.",
       "en": "Six models for care priority, critical stock, demand and donations, with anti-leakage tests and ONNX export served from Rust."
     },
     "status": "architecture",
-    "evidence": 3,
-    "tracks": ["ia-ds", "data-bi"],
+    "evidence": 2,
+    "tracks": [
+      "ia-ds",
+      "data-bi"
+    ],
     "term": "2026-1",
     "course": "Machine Learning (1ACC0057), UPC",
     "context": "academico",
-    "role": { "es": "EDA, preprocesamiento, entrenamiento y evaluación de los 6 modelos y exportación a ONNX.", "en": "EDA, preprocessing, training and evaluation of the 6 models, and ONNX export." },
+    "role": {
+      "es": "EDA, preprocesamiento, entrenamiento y evaluación de los 6 modelos y exportación a ONNX.",
+      "en": "EDA, preprocessing, training and evaluation of the 6 models, and ONNX export."
+    },
     "problem": {
       "es": "El Albergue Divina Misericordia planea pasar de ~50 a 100 familias y necesitaba reemplazar el triaje empírico y el control de inventario en papel.",
       "en": "The Divina Misericordia shelter plans to grow from ~50 to 100 families and needed to replace empirical triage and paper-based inventory control."
@@ -77,45 +160,104 @@
     },
     "contributions": {
       "es": [
-        "Pipeline de preprocesamiento sin fuga y prueba test_no_leakage.py.",
-        "Entrenamiento y evaluación de los 6 modelos con RandomizedSearchCV.",
-        "Exportación a ONNX con registro de modelos para un backend en Rust (Axum + ONNX Runtime, < 25 MB de RAM)."
+        "Limpieza de datos, EDA e insights sobre stock, consumo, estadías y donaciones.",
+        "Metodología del proyecto y sustento del alto desempeño de los modelos de alerta de stock y de demanda.",
+        "Análisis honesto de por qué los modelos de estadía y de donaciones rindieron poco.",
+        "Apoyo en la migración de la arquitectura a la aplicación web."
       ],
       "en": [
-        "Leak-free preprocessing pipeline and the test_no_leakage.py check.",
-        "Training and evaluation of the 6 models with RandomizedSearchCV.",
-        "ONNX export with a model registry for a Rust backend (Axum + ONNX Runtime, < 25 MB RAM)."
+        "Data cleaning, EDA and insights on stock, consumption, stays and donations.",
+        "Project methodology and justification of the strong stock-alert and demand models.",
+        "Honest analysis of why the length-of-stay and donation models underperformed.",
+        "Helped migrate the architecture to the web application."
       ]
     },
     "metrics": [
-      { "value": "97.0 %", "label": { "es": "recall de stock crítico a 7 días (XGBoost)", "en": "7-day critical-stock recall (XGBoost)" }, "baseline": { "es": "meta ≥ 90 %", "en": "target ≥ 90 %" }, "source": "Informe final ALDIMI Predict" },
-      { "value": "0.836", "label": { "es": "R² de demanda de consumo", "en": "R² for consumption demand" }, "source": "Informe final ALDIMI Predict" },
-      { "value": "0.7617", "label": { "es": "F1-macro de prioridad de atención, 0 casos Alto como Bajo", "en": "care-priority macro F1, 0 High cases as Low" }, "source": "Informe final ALDIMI Predict" }
+      {
+        "value": "97.0 %",
+        "label": {
+          "es": "recall de stock crítico a 7 días (XGBoost)",
+          "en": "7-day critical-stock recall (XGBoost)"
+        },
+        "baseline": {
+          "es": "meta ≥ 90 %",
+          "en": "target ≥ 90 %"
+        },
+        "source": "Informe final ALDIMI Predict"
+      },
+      {
+        "value": "0.836",
+        "label": {
+          "es": "R² de demanda de consumo",
+          "en": "R² for consumption demand"
+        },
+        "source": "Informe final ALDIMI Predict"
+      },
+      {
+        "value": "0.7617",
+        "label": {
+          "es": "F1-macro de prioridad de atención, 0 casos Alto como Bajo",
+          "en": "care-priority macro F1, 0 High cases as Low"
+        },
+        "source": "Informe final ALDIMI Predict"
+      }
     ],
     "note": {
       "es": "Los datos son sintéticos calibrados. La duración de estadía no se puede predecir sin datos clínicos (R² −0.014) y así se documentó.",
       "en": "Data is calibrated synthetic data. Length of stay cannot be predicted without clinical data (R² −0.014), and this was documented."
     },
-    "stack": ["Python", "scikit-learn", "XGBoost", "ONNX", "pytest", "Rust (Axum)", "React", "Vite", "Supabase", "Docker"],
-    "links": [],
-    "roadmap": [{ "es": "Copia propia con créditos e inferencia en el navegador con onnxruntime-web.", "en": "Own copy with credits and in-browser inference with onnxruntime-web." }]
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "XGBoost",
+      "ONNX",
+      "pytest",
+      "Rust (Axum)",
+      "React",
+      "Vite",
+      "Supabase",
+      "Docker"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/aldimi-predict",
+        "label": "copia con créditos · copy with credits"
+      }
+    ]
   },
   {
     "id": "ecovision",
     "order": 3,
-    "title": { "es": "EcoVision Perú — clasificador de plásticos", "en": "EcoVision Peru — plastic type classifier" },
+    "title": {
+      "es": "EcoVision Perú — clasificador de plásticos",
+      "en": "EcoVision Peru — plastic type classifier"
+    },
     "tagline": {
       "es": "Transfer learning con MobileNetV2 para reconocer 5 tipos de plástico reciclable.",
       "en": "Transfer learning with MobileNetV2 to recognise 5 recyclable plastic types."
     },
-    "status": "in-progress",
-    "evidence": 3,
-    "tracks": ["ia-ds"],
+    "status": "architecture",
+    "evidence": 2,
+    "tracks": [
+      "ia-ds"
+    ],
     "term": "2025-2",
     "course": "Procesamiento de Imágenes (1ACC0235), UPC",
     "context": "academico",
-    "team": { "size": 5, "credits": ["Fong", "Rojas", "Gamero", "Villanueva"] },
-    "role": { "es": "Coautor del modelo y del informe.", "en": "Co-author of the model and report." },
+    "team": {
+      "size": 5,
+      "credits": [
+        "Fong",
+        "Rojas",
+        "Gamero",
+        "Villanueva"
+      ]
+    },
+    "role": {
+      "es": "Coautor del modelo y del informe.",
+      "en": "Co-author of the model and report."
+    },
     "problem": {
       "es": "Separar plásticos reciclables (PET, PE, PC, PP, PS) de forma automática, con la meta de un dispositivo portátil que funcione en condiciones reales.",
       "en": "Automatically sort recyclable plastics (PET, PE, PC, PP, PS), aiming at a portable device that works in real conditions."
@@ -125,36 +267,89 @@
       "en": "Dataset cleaning (3,164 → ~1,790 balanced images), a classical baseline with 245 features and Random Forest, and MobileNetV2 fine-tuning from layer 100 with augmentation and an F1-first criterion."
     },
     "contributions": {
-      "es": ["EDA y baseline clásico.", "Iteraciones de fine-tuning hasta una versión estable.", "Redacción del informe técnico."],
-      "en": ["EDA and classical baseline.", "Fine-tuning iterations up to a stable version.", "Technical report writing."]
+      "es": [
+        "Recopilación de bases de datos de plásticos, clasificación, limpieza y preparación de los datos.",
+        "Ajustes previos, elección de la segmentación y evaluación comparativa de los modelos.",
+        "QA y validación de las pruebas de los modelos entrenados; solución de errores.",
+        "Argumentación de las tecnologías y parámetros del modelo y extracción de insights.",
+        "Pruebas en vivo en la página web."
+      ],
+      "en": [
+        "Collected plastic image datasets; labelling, cleaning and data preparation.",
+        "Preliminary tuning, segmentation choice and comparative model evaluation.",
+        "QA and validation of trained-model tests; bug fixing.",
+        "Justified the technologies and model parameters; extracted insights.",
+        "Live testing on the web page."
+      ]
     },
     "metrics": [
-      { "value": "~98 %", "label": { "es": "precisión estable (informe final)", "en": "stable precision (final report)" }, "baseline": { "es": "~55 % Random Forest clásico", "en": "~55 % classical Random Forest" }, "source": "Informe final EcoVision" },
-      { "value": "0.94", "label": { "es": "F1 macro en validación (n = 1,655)", "en": "validation macro F1 (n = 1,655)" }, "source": "Notebook del proyecto" }
+      {
+        "value": "~98 %",
+        "label": {
+          "es": "precisión estable (informe final)",
+          "en": "stable precision (final report)"
+        },
+        "baseline": {
+          "es": "~55 % Random Forest clásico",
+          "en": "~55 % classical Random Forest"
+        },
+        "source": "Informe final EcoVision"
+      },
+      {
+        "value": "0.94",
+        "label": {
+          "es": "F1 macro en validación (n = 1,655)",
+          "en": "validation macro F1 (n = 1,655)"
+        },
+        "source": "Notebook del proyecto"
+      }
     ],
-    "stack": ["Python", "TensorFlow/Keras", "MobileNetV2", "OpenCV", "scikit-learn"],
-    "links": [],
-    "roadmap": [
-      { "es": "Repo propio ecovision-peru con créditos al equipo y model card.", "en": "Own ecovision-peru repo with team credits and a model card." },
-      { "es": "Inferencia en el navegador con TensorFlow.js y evaluación en el conjunto de prueba.", "en": "In-browser inference with TensorFlow.js and test-set evaluation." }
+    "stack": [
+      "Python",
+      "TensorFlow/Keras",
+      "MobileNetV2",
+      "OpenCV",
+      "scikit-learn"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/ecovision-peru",
+        "label": "copia con créditos · copy with credits"
+      }
     ]
   },
   {
     "id": "kenken",
     "order": 4,
-    "title": { "es": "KenKen — visión + CP-SAT", "en": "KenKen — vision + CP-SAT" },
+    "title": {
+      "es": "KenKen — visión + CP-SAT",
+      "en": "KenKen — vision + CP-SAT"
+    },
     "tagline": {
       "es": "De la foto de un tablero a su solución: OpenCV y una CNN leen la grilla, OR-Tools CP-SAT la resuelve.",
       "en": "From a photo of a board to its solution: OpenCV and a CNN read the grid, OR-Tools CP-SAT solves it."
     },
     "status": "architecture",
     "evidence": 1,
-    "tracks": ["ia-ds", "software"],
+    "tracks": [
+      "ia-ds",
+      "software"
+    ],
     "term": "2026-2",
     "course": "Tópicos en Ciencias de la Computación (1ACC0058), UPC",
     "context": "academico",
-    "team": { "size": 3, "credits": ["Alexander Miranda (Alexc0dex)", "Leonardo Juscamayta (MayYTa)"] },
-    "role": { "es": "Solver con CP-SAT e integración end-to-end.", "en": "CP-SAT solver and end-to-end integration." },
+    "team": {
+      "size": 3,
+      "credits": [
+        "Alexander Miranda (Alexc0dex)",
+        "Leonardo Juscamayta (MayYTa)"
+      ]
+    },
+    "role": {
+      "es": "Solver con CP-SAT e integración end-to-end.",
+      "en": "CP-SAT solver and end-to-end integration."
+    },
     "problem": {
       "es": "Reconocer tableros KenKen de 3×3 a 9×9 desde una imagen y resolverlos automáticamente.",
       "en": "Recognise 3×3 to 9×9 KenKen boards from an image and solve them automatically."
@@ -164,30 +359,70 @@
       "en": "Latin square with AddAllDifferent and valid per-cage combinations with AddAllowedAssignments; vision detects the grid and a PyTorch CNN reads digits and operators."
     },
     "contributions": {
-      "es": ["Solver CP-SAT (fase 2).", "CLI main.py que integra visión, solver y renderizado (fase 3).", "Benchmark del solver e imágenes resueltas para pruebas."],
-      "en": ["CP-SAT solver (phase 2).", "main.py CLI wiring vision, solver and renderer (phase 3).", "Solver benchmark and solved test images."]
+      "es": [
+        "Solver CP-SAT (fase 2).",
+        "CLI main.py que integra visión, solver y renderizado (fase 3).",
+        "Benchmark del solver e imágenes resueltas para pruebas."
+      ],
+      "en": [
+        "CP-SAT solver (phase 2).",
+        "main.py CLI wiring vision, solver and renderer (phase 3).",
+        "Solver benchmark and solved test images."
+      ]
     },
     "metrics": [],
-    "note": { "es": "El generador de tableros sintéticos es una adaptación de un proyecto open-source de terceros.", "en": "The synthetic board generator is adapted from a third-party open-source project." },
-    "stack": ["Python", "OpenCV", "PyTorch", "OR-Tools CP-SAT", "FastAPI", "Streamlit", "Docker"],
-    "links": [{ "kind": "repo", "url": "https://github.com/MayYTa/kenken-cv_project/tree/fase-3-digital", "label": "fase-3-digital" }]
+    "note": {
+      "es": "El generador de tableros sintéticos es una adaptación de un proyecto open-source de terceros.",
+      "en": "The synthetic board generator is adapted from a third-party open-source project."
+    },
+    "stack": [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "OR-Tools CP-SAT",
+      "FastAPI",
+      "Streamlit",
+      "Docker"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/MayYTa/kenken-cv_project/tree/fase-3-digital",
+        "label": "fase-3-digital"
+      }
+    ]
   },
   {
     "id": "nlp-tmdb",
     "order": 5,
-    "title": { "es": "Géneros de películas con NLP", "en": "Movie genre classification with NLP" },
+    "title": {
+      "es": "Géneros de películas con NLP",
+      "en": "Movie genre classification with NLP"
+    },
     "tagline": {
       "es": "Clasificador de 6 géneros sobre 4,803 películas de TMDB para recomendación basada en contenido.",
       "en": "6-genre classifier over 4,803 TMDB movies to support content-based recommendation."
     },
     "status": "architecture",
     "evidence": 2,
-    "tracks": ["ia-ds", "data-bi"],
+    "tracks": [
+      "ia-ds",
+      "data-bi"
+    ],
     "term": "2026-1",
     "course": "Aplicaciones de Data Science (1ACC0219), UPC",
     "context": "academico",
-    "team": { "size": 3, "credits": ["Johan Quispe Quintana", "Juan José Rodríguez Velásquez"] },
-    "role": { "es": "Pipeline NLP, frontend y exportación del modelo.", "en": "NLP pipeline, frontend and model export." },
+    "team": {
+      "size": 3,
+      "credits": [
+        "Johan Quispe Quintana",
+        "Juan José Rodríguez Velásquez"
+      ]
+    },
+    "role": {
+      "es": "Pipeline NLP, frontend y exportación del modelo.",
+      "en": "NLP pipeline, frontend and model export."
+    },
     "problem": {
       "es": "Asignar género a películas nuevas sin historial de usuarios (cold start).",
       "en": "Assign genres to new movies with no user history (cold start)."
@@ -197,32 +432,89 @@
       "en": "Enriched text (title, tagline, overview, keywords, studios), spaCy lemmatisation, TF-IDF and model comparison."
     },
     "contributions": {
-      "es": ["Limpieza y lematización.", "Comparación de modelos y elección de LinearSVC.", "App de demostración (app.py)."],
-      "en": ["Cleaning and lemmatisation.", "Model comparison and LinearSVC selection.", "Demo app (app.py)."]
+      "es": [
+        "Tratamiento inicial de los datos hasta dejarlos tokenizados y listos para procesar.",
+        "Limpieza y lematización.",
+        "Comparación de modelos y elección de LinearSVC.",
+        "App de presentación para el profesor (app.py, rama frontend-app) y exportación del modelo."
+      ],
+      "en": [
+        "Initial data handling up to tokenised, ready-to-process text.",
+        "Cleaning and lemmatisation.",
+        "Model comparison and LinearSVC selection.",
+        "Presentation app for the professor (app.py, frontend-app branch) and model export."
+      ]
     },
     "metrics": [
-      { "value": "61.59 %", "label": { "es": "exactitud LinearSVC", "en": "LinearSVC accuracy" }, "source": "Informe y notebook del TF (repo CC219)" },
-      { "value": "0.5412", "label": { "es": "F1 macro", "en": "macro F1" }, "baseline": { "es": "meta 0.60, no alcanzada", "en": "target 0.60, not reached" }, "source": "Informe y notebook del TF (repo CC219)" }
+      {
+        "value": "61.59 %",
+        "label": {
+          "es": "exactitud LinearSVC",
+          "en": "LinearSVC accuracy"
+        },
+        "source": "Informe y notebook del TF (repo CC219)"
+      },
+      {
+        "value": "0.5412",
+        "label": {
+          "es": "F1 macro",
+          "en": "macro F1"
+        },
+        "baseline": {
+          "es": "meta 0.60, no alcanzada",
+          "en": "target 0.60, not reached"
+        },
+        "source": "Informe y notebook del TF (repo CC219)"
+      }
     ],
-    "stack": ["Python", "scikit-learn", "spaCy", "NLTK", "TF-IDF", "LinearSVC"],
-    "links": [{ "kind": "repo", "url": "https://github.com/JUANRV27/CC219-TF-2026-1-CC92" }, { "kind": "repo", "url": "https://github.com/jotabe12/nlp-movie-genres/tree/frontend-app", "label": "frontend-app" }]
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "spaCy",
+      "NLTK",
+      "TF-IDF",
+      "LinearSVC"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/JUANRV27/CC219-TF-2026-1-CC92"
+      },
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/nlp-movie-genres/tree/frontend-app",
+        "label": "frontend-app"
+      }
+    ]
   },
   {
     "id": "asclepius",
     "order": 6,
-    "title": { "es": "Asclepius — seguimiento post-cirugía bariátrica", "en": "Asclepius — post-bariatric surgery follow-up" },
+    "title": {
+      "es": "Asclepius — seguimiento post-cirugía bariátrica",
+      "en": "Asclepius — post-bariatric surgery follow-up"
+    },
     "tagline": {
       "es": "Panel clínico web y app Flutter con asistente RAG, desplegados con HTTPS.",
       "en": "Clinical web panel and Flutter app with a RAG assistant, deployed over HTTPS."
     },
     "status": "architecture",
-    "evidence": 3,
-    "tracks": ["software"],
+    "evidence": 2,
+    "tracks": [
+      "software"
+    ],
     "term": "2026-2",
     "course": "Gerencia de Proyectos en Computación (1ASI0727), UPC",
     "context": "academico",
-    "team": { "credits": ["Leonardo Juscamayta (RAG)"] },
-    "role": { "es": "Ingeniero de Desarrollo Backend.", "en": "Backend Development Engineer." },
+    "team": {
+      "credits": [
+        "Leonardo Juscamayta (RAG)"
+      ]
+    },
+    "role": {
+      "es": "Ingeniero backend: API que conecta la app Flutter, el panel del especialista y el asistente de IA; dueño de los riesgos de protección de datos, integración y falsos negativos en alertas.",
+      "en": "Backend engineer: API connecting the Flutter app, the specialist dashboard and the AI assistant; owner of the data-protection, integration and false-negative-alert risks."
+    },
     "problem": {
       "es": "Dar seguimiento clínico y nutricional a pacientes tras una cirugía bariátrica, con datos sensibles protegidos.",
       "en": "Provide clinical and nutritional follow-up after bariatric surgery while protecting sensitive data."
@@ -233,80 +525,333 @@
     },
     "contributions": {
       "es": [
-        "Endpoints de bitácora y prescripciones, y aislamiento de pacientes por especialista.",
-        "Anonimización de datos sensibles antes de consultar el LLM (Ley N.° 29733).",
-        "Datos semilla multi-escenario y despliegue con HTTPS."
+        "Modelo de datos en Payload: usuarios, bitácoras diarias, prescripciones e historial del asistente.",
+        "Autenticación con JWT en cookie y aislamiento por rol paciente/especialista; CORS en middleware.",
+        "Reglas clínicas en el servidor: fases post-operatorias, alertas por síntomas e hidratación, metas e IMC.",
+        "API de prescripciones, panel del especialista (asignación de pacientes, exportación CSV) e integración del asistente con la app (Groq).",
+        "Anonimización de datos sensibles antes de consultar el LLM (Ley N.° 29733), datos semilla y despliegue con HTTPS en Oracle Cloud."
       ],
       "en": [
-        "Logbook and prescription endpoints, and per-specialist patient isolation.",
-        "Anonymisation of sensitive data before querying the LLM (Peruvian Law 29733).",
-        "Multi-scenario seed data and HTTPS deployment."
+        "Payload data model: users, daily logs, prescriptions and assistant history.",
+        "JWT-in-cookie authentication and patient/specialist role isolation; CORS middleware.",
+        "Server-side clinical rules: post-op phases, symptom and hydration alerts, goals and BMI.",
+        "Prescriptions API, specialist dashboard (patient assignment, CSV export) and assistant–app integration (Groq).",
+        "Anonymised sensitive data before LLM calls (Peru Law 29733), seed data and HTTPS deployment on Oracle Cloud."
       ]
     },
     "metrics": [],
-    "stack": ["TypeScript", "Next.js", "Payload CMS", "SQLite", "Flutter", "Groq", "Caddy"],
-    "links": []
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Payload CMS",
+      "SQLite",
+      "Flutter",
+      "Groq",
+      "Caddy"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/asclepius-mvp",
+        "label": "copia con créditos · copy with credits"
+      },
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/asclepius-flutter",
+        "label": "app Flutter"
+      }
+    ]
   },
   {
     "id": "nutria",
     "order": 7,
-    "title": { "es": "NutrIA — planificación de comidas", "en": "NutrIA — meal planning platform" },
+    "title": {
+      "es": "NutrIA — planificación de comidas",
+      "en": "NutrIA — meal planning platform"
+    },
     "tagline": {
       "es": "Plataforma web de alimentación saludable con Spring Boot y Angular.",
       "en": "Healthy-eating web platform built with Spring Boot and Angular."
     },
     "status": "architecture",
     "evidence": 1,
-    "tracks": ["software"],
+    "tracks": [
+      "software"
+    ],
     "term": "2026-1",
     "course": "Ingeniería de Software (1ACC0236), UPC",
     "context": "academico",
-    "role": { "es": "Coautor: módulo de perfil en backend y pantallas en Angular.", "en": "Co-author: backend profile module and Angular screens." },
-    "problem": { "es": "Ayudar a planificar comidas según preferencias y métricas de cada persona.", "en": "Help people plan meals around their preferences and metrics." },
+    "role": {
+      "es": "Coautor: módulo de perfil en backend y pantallas en Angular.",
+      "en": "Co-author: backend profile module and Angular screens."
+    },
+    "problem": {
+      "es": "Ayudar a planificar comidas según preferencias y métricas de cada persona.",
+      "en": "Help people plan meals around their preferences and metrics."
+    },
     "approach": {
       "es": "Arquitectura por bounded contexts en Spring Boot 4 (Java 21) con PostgreSQL 16 y frontend en Angular 21.",
       "en": "Bounded-context architecture on Spring Boot 4 (Java 21) with PostgreSQL 16 and an Angular 21 frontend."
     },
     "contributions": {
-      "es": ["Bounded context de perfil: favoritos, métricas, preferencias y peso (controllers, services, DTOs, repositories).", "Pantallas de Perfil nutricional y Favoritos en Angular.", "Integración vía PR #11."],
-      "en": ["Profile bounded context: favourites, metrics, preferences and weight (controllers, services, DTOs, repositories).", "Nutrition profile and Favourites screens in Angular.", "Merged via PR #11."]
+      "es": [
+        "Bounded context de perfil: favoritos, métricas, preferencias y peso (controllers, services, DTOs, repositories).",
+        "Pantallas de Perfil nutricional y Favoritos en Angular.",
+        "Integración vía PR #11."
+      ],
+      "en": [
+        "Profile bounded context: favourites, metrics, preferences and weight (controllers, services, DTOs, repositories).",
+        "Nutrition profile and Favourites screens in Angular.",
+        "Merged via PR #11."
+      ]
     },
     "metrics": [],
-    "stack": ["Java 21", "Spring Boot 4", "Angular 21", "PostgreSQL 16"],
+    "stack": [
+      "Java 21",
+      "Spring Boot 4",
+      "Angular 21",
+      "PostgreSQL 16"
+    ],
     "links": [
-      { "kind": "repo", "url": "https://github.com/TF-ConsultorIA/NutrIA-backend", "label": "backend" },
-      { "kind": "repo", "url": "https://github.com/TF-ConsultorIA/NutrIA-frontend", "label": "frontend" }
+      {
+        "kind": "repo",
+        "url": "https://github.com/TF-ConsultorIA/NutrIA-backend",
+        "label": "backend"
+      },
+      {
+        "kind": "repo",
+        "url": "https://github.com/TF-ConsultorIA/NutrIA-frontend",
+        "label": "frontend"
+      }
     ]
   },
   {
     "id": "viviestu",
     "order": 8,
-    "title": { "es": "ViviEstu — vivienda para universitarios", "en": "ViviEstu — student housing finder" },
+    "title": {
+      "es": "ViviEstu — vivienda para universitarios",
+      "en": "ViviEstu — student housing finder"
+    },
     "tagline": {
       "es": "Web responsive para buscar vivienda, comparar zonas y reservar visitas.",
       "en": "Responsive website to find housing, compare neighbourhoods and book visits."
     },
     "status": "live",
     "evidence": 1,
-    "tracks": ["software"],
+    "tracks": [
+      "software"
+    ],
     "term": "2025-2",
     "course": "IHC y Programación Web (1ACC0237), UPC",
     "context": "academico",
-    "role": { "es": "Autor principal.", "en": "Lead author." },
-    "problem": { "es": "Los universitarios que se mudan a Lima no tienen una forma simple de comparar zonas y alojamientos.", "en": "Students moving to Lima lack a simple way to compare areas and housing." },
+    "role": {
+      "es": "Autor principal.",
+      "en": "Lead author."
+    },
+    "problem": {
+      "es": "Los universitarios que se mudan a Lima no tienen una forma simple de comparar zonas y alojamientos.",
+      "en": "Students moving to Lima lack a simple way to compare areas and housing."
+    },
     "approach": {
       "es": "Diseño centrado en el usuario con registro, perfil, reservas, foro, reseñas y comparador de zonas (seguridad, tráfico), desplegado en Vercel.",
       "en": "User-centred design with sign-up, profile, bookings, forum, reviews and an area comparator (safety, traffic), deployed on Vercel."
     },
     "contributions": {
-      "es": ["Maquetación responsive (≤ 768 px y ≤ 480 px).", "Lógica de sesión, perfil y reservas en JavaScript.", "Despliegue en Vercel."],
-      "en": ["Responsive layout (≤ 768 px and ≤ 480 px).", "Session, profile and booking logic in JavaScript.", "Deployment on Vercel."]
+      "es": [
+        "Maquetación responsive (≤ 768 px y ≤ 480 px).",
+        "Lógica de sesión, perfil y reservas en JavaScript.",
+        "Despliegue en Vercel."
+      ],
+      "en": [
+        "Responsive layout (≤ 768 px and ≤ 480 px).",
+        "Session, profile and booking logic in JavaScript.",
+        "Deployment on Vercel."
+      ]
     },
     "metrics": [],
-    "stack": ["HTML", "CSS", "JavaScript", "Vercel"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
     "links": [
-      { "kind": "demo", "url": "https://ihc-live-web.vercel.app" },
-      { "kind": "repo", "url": "https://github.com/jotabe12/ihc_live_web" }
+      {
+        "kind": "demo",
+        "url": "https://ihc-live-web.vercel.app"
+      },
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/ihc_live_web"
+      }
+    ]
+  },
+  {
+    "id": "senas-lsp",
+    "order": 9,
+    "title": {
+      "es": "Traductor de Lenguaje de Señas Peruano (LSP) en tiempo real",
+      "en": "Real-time Peruvian Sign Language (LSP) translator"
+    },
+    "tagline": {
+      "es": "Reconocimiento en vivo de 32 señas de manos y 3 expresiones faciales con MediaPipe y redes recurrentes.",
+      "en": "Live recognition of 32 hand signs and 3 facial expressions with MediaPipe and recurrent networks."
+    },
+    "status": "architecture",
+    "evidence": 2,
+    "tracks": [
+      "ia-ds"
+    ],
+    "term": "2025-2",
+    "course": "Inteligencia Artificial (1ASI0404), UPC",
+    "context": "academico",
+    "team": {
+      "size": 4,
+      "credits": [
+        "Alexander Miranda Vivanco",
+        "Iván Rubén Cunyas Ramos",
+        "Leonardo Mathias Juscamayta Trujillo"
+      ]
+    },
+    "role": {
+      "es": "Planeación, ajuste del modelo, captura de video y datos de entrenamiento, pruebas y documentación.",
+      "en": "Planning, model tuning, video capture and training data, testing and documentation."
+    },
+    "problem": {
+      "es": "Facilitar la comunicación con personas sordas en Perú (532,000 con limitación auditiva según INEI) sin intérprete presente.",
+      "en": "Ease communication with deaf people in Peru (532,000 with hearing limitations per INEI) without an interpreter present."
+    },
+    "approach": {
+      "es": "Landmarks de manos y rostro con MediaPipe, ventanas de 3 s (90 frames) y clasificadores CNN + MLP y BiGRU; seguimiento dual de manos y rostro en tiempo real.",
+      "en": "MediaPipe hand and face landmarks, 3 s windows (90 frames) and CNN + MLP and BiGRU classifiers; real-time dual hand and face tracking."
+    },
+    "contributions": {
+      "es": [
+        "Propuse reconocer letra por letra con un modelo inicial que mostraba en pantalla la letra hecha con la mano; luego el equipo lo extendió a dos manos y a reconocimiento fluido en tiempo real.",
+        "Versiones preliminares del capturador de video hasta que el reconocimiento funcionó.",
+        "Capturas propias de rostro y manos, y orden y documentación de las bases de entrenamiento (grabaciones del equipo).",
+        "EDA del corpus de referencia, ajuste del modelo y pruebas de cada avance."
+      ],
+      "en": [
+        "Proposed letter-by-letter recognition with a first model that displayed the hand-made letter on screen; the team then extended it to two hands and fluent real-time recognition.",
+        "Early versions of the video capture tool until recognition worked.",
+        "Own face and hand captures, plus organising and documenting the training sets (team recordings).",
+        "EDA of the reference corpus, model tuning and testing of each iteration."
+      ]
+    },
+    "metrics": [
+      {
+        "value": "32",
+        "label": {
+          "es": "señas de manos (26 letras + 6 palabras) y 3 expresiones faciales",
+          "en": "hand signs (26 letters + 6 words) plus 3 facial expressions"
+        },
+        "source": "README del repo sign-language-recognition"
+      }
+    ],
+    "note": {
+      "es": "Los commits los subieron mis compañeros; mi aporte se respalda con el informe, el notebook de EDA y el modelo MLP locales.",
+      "en": "Teammates pushed the commits; my contribution is backed by the report, the EDA notebook and the local MLP model."
+    },
+    "stack": [
+      "Python",
+      "MediaPipe",
+      "TensorFlow/Keras",
+      "OpenCV",
+      "BiGRU",
+      "CNN",
+      "MLP"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/lsp-sign-translator",
+        "label": "copia con créditos · copy with credits"
+      }
+    ]
+  },
+  {
+    "id": "statcomp",
+    "order": 10,
+    "title": {
+      "es": "StatComP — compilador de un lenguaje estadístico",
+      "en": "StatComP — compiler for a statistics DSL"
+    },
+    "tagline": {
+      "es": "Lenguaje de dominio específico para estadística: gramática ANTLR4, generación de LLVM IR y runtime en C/C++.",
+      "en": "Domain-specific language for statistics: ANTLR4 grammar, LLVM IR code generation and a C/C++ runtime."
+    },
+    "status": "architecture",
+    "evidence": 2,
+    "tracks": [
+      "software"
+    ],
+    "term": "2025-2",
+    "course": "Teoría de Compiladores (1ACC0218), UPC",
+    "context": "academico",
+    "team": {
+      "size": 3,
+      "credits": [
+        "Juan José Rodríguez Velásquez",
+        "Leonardo Mathias Juscamayta Trujillo"
+      ]
+    },
+    "role": {
+      "es": "Coautor del compilador y responsable del build multiplataforma en Windows.",
+      "en": "Compiler co-author and owner of the cross-platform Windows build."
+    },
+    "problem": {
+      "es": "Escribir análisis estadísticos con una sintaxis corta y compilarlos a código nativo.",
+      "en": "Write statistical analyses with a short syntax and compile them to native code."
+    },
+    "approach": {
+      "es": "Gramática ANTLR4, visitante que emite LLVM IR y runtime estadístico enlazado con extern \"C\"; build con CMake, Ninja y MSYS2.",
+      "en": "ANTLR4 grammar, a visitor emitting LLVM IR and a statistics runtime linked via extern \"C\"; built with CMake, Ninja and MSYS2."
+    },
+    "contributions": {
+      "es": [
+        "Build multiplataforma en Windows (CMakeLists y guía con MSYS2): mis commits en el repo.",
+        "Reglas de la gramática ANTLR4 (StatComp.g4).",
+        "Generación de LLVM IR (Driver.h).",
+        "Runtime estadístico en C/C++: frecuencias, tendencia central, dispersión, forma y distribuciones."
+      ],
+      "en": [
+        "Cross-platform Windows build (CMakeLists and MSYS2 guide): my commits in the repo.",
+        "ANTLR4 grammar rules (StatComp.g4).",
+        "LLVM IR generation (Driver.h).",
+        "C/C++ statistics runtime: frequencies, central tendency, dispersion, shape and distributions."
+      ]
+    },
+    "metrics": [
+      {
+        "value": "~28",
+        "label": {
+          "es": "funciones del runtime estadístico",
+          "en": "statistics runtime functions"
+        },
+        "source": "StatCompRuntime.cpp en el repo"
+      }
+    ],
+    "stack": [
+      "C++",
+      "C",
+      "ANTLR4",
+      "LLVM",
+      "CMake",
+      "Ninja",
+      "MSYS2"
+    ],
+    "links": [
+      {
+        "kind": "repo",
+        "url": "https://github.com/jotabe12/statcomp-compiler",
+        "label": "copia con créditos · copy with credits"
+      },
+      {
+        "kind": "repo",
+        "url": "https://github.com/MayYTa/StatComP",
+        "label": "original"
+      }
     ]
   }
 ]
