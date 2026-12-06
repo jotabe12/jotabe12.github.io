@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens (CONTEXTO_MAESTRO 17.4): un solo acento azul marino, alto contraste */
+:root {
+  --bg: #fafaf7;
+  --fg: #111111;
+  --rule: #d9d9d4;
+  --accent: #1b365d;
+  --muted: #55555a;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0f1215;
+  --fg: #e8e6e1;
+  --rule: #2a2f35;
+  --accent: #9db8de;
+  --muted: #a3a39e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+}
+
+html { background: var(--bg); color: var(--fg); }
+body { @apply font-sans antialiased leading-relaxed; }
+a { @apply underline decoration-rule underline-offset-4 hover:decoration-accent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.eyebrow { @apply font-mono text-xs uppercase tracking-widest text-muted; }
+.h2 { @apply font-serif text-2xl font-semibold mb-6 pb-2 border-b border-rule; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

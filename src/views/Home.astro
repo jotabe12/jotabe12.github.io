@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StatusTag from '../components/StatusTag.astro';
+import { t, projectUrl, type Lang } from '../i18n/ui';
+import { TRACKS } from '../content.config';
+import { profile, facts, experience, education, certifications, skills } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const alt = lang === 'es' ? '/en/' : '/';
+const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${profile.name} — Data, AI & software`;
+---
+<Base lang={lang} title={title} description={t(lang, 'hero.summary')} alt={alt}>
+  <section class="mb-16">
+    <p class="eyebrow mb-3">{t(lang, 'hero.role')}</p>
+    <h1 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight mb-5">{profile.name}</h1>
+    <p class="text-lg max-w-2xl mb-6">{t(lang, 'hero.summary')}</p>
+    <ul class="font-mono text-xs text-muted flex flex-wrap gap-x-5 gap-y-1 mb-6">
+      {facts[lang].map((f) => <li>{f}</li>)}
+    </ul>
+    <p class="flex flex-wrap gap-5 text-sm">
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    </p>
+  </section>
+
+  <section id="proyectos" class="mb-16 scroll-mt-6">
+    <h2 class="h2">{t(lang, 'projects.title')}</h2>
+    <div role="group" aria-label={t(lang, 'projects.filter')} class="flex flex-wrap gap-2 mb-5 font-mono text-xs" id="filters" hidden>
+      <button type="button" data-track="all" aria-pressed="true" class="border border-rule px-2 py-1 aria-pressed:border-accent aria-pressed:text-accent cursor-pointer">{t(lang, 'projects.all')}</button>
+      {TRACKS.filter((tr) => projects.some((p) => p.data.tracks.includes(tr))).map((tr) => (
+        <button type="button" data-track={tr} aria-pressed="false" class="border border-rule px-2 py-1 aria-pressed:border-accent aria-pressed:text-accent cursor-pointer">{t(lang, `track.${tr}`)}</button>
+      ))}
+    </div>
+    <table class="w-full text-sm border-collapse">
+      <thead class="eyebrow text-left">
+        <tr class="border-b border-rule">
+          <th class="py-2 pr-4 font-normal">{t(lang, 'projects.year')}</th>
+          <th class="py-2 pr-4 font-normal">{t(lang, 'projects.name')}</th>
+          <th class="py-2 pr-4 font-normal hidden sm:table-cell">{t(lang, 'projects.track')}</th>
+          <th class="py-2 font-normal">{t(lang, 'projects.status')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {projects.map((p) => (
+          <tr class="border-b border-rule align-top" data-tracks={p.data.tracks.join(' ')}>
+            <td class="py-3 pr-4 font-mono text-xs text-muted whitespace-nowrap">{p.data.term}</td>
+            <td class="py-3 pr-4">
+              <a href={projectUrl(lang, p.id)} class="font-medium">{p.data.title[lang]}</a>
+              <p class="text-muted text-sm mt-1">{p.data.tagline[lang]}</p>
+            </td>
+            <td class="py-3 pr-4 text-xs text-muted hidden sm:table-cell">{p.data.tracks.map((tr) => t(lang, `track.${tr}`)).join(' · ')}</td>
+            <td class="py-3 whitespace-nowrap"><StatusTag lang={lang} status={p.data.status} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="experiencia" class="mb-16 scroll-mt-6">
+    <h2 class="h2">{t(lang, 'exp.title')}</h2>
+    {experience.map((e) => (
+      <article class="mb-8">
+        <div class="flex flex-wrap justify-between gap-2">
+          <h3 class="font-semibold">{e.role[lang]} · {e.org}</h3>
+          <span class="font-mono text-xs text-muted">{e.period}</span>
+        </div>
+        <p class="text-muted text-sm mb-3">{e.context[lang]}</p>
+        <ul class="list-disc pl-5 space-y-1 text-sm">{e.bullets[lang].map((b) => <li>{b}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="mb-16">
+    <h2 class="h2">{t(lang, 'edu.title')}</h2>
+    <div class="flex flex-wrap justify-between gap-2">
+      <h3 class="font-semibold">{education.degree[lang]} · {education.school}</h3>
+      <span class="font-mono text-xs text-muted">{education.period[lang]}</span>
+    </div>
+    <ul class="list-disc pl-5 space-y-1 text-sm mt-3">
+      {education.notes[lang].map((n) => <li>{n}</li>)}
+      <li>{education.languages[lang]}</li>
+    </ul>
+  </section>
+
+  <section class="mb-16 grid gap-12 sm:grid-cols-2">
+    <div>
+      <h2 class="h2">{t(lang, 'cert.title')}</h2>
+      <ul class="space-y-3 text-sm">
+        {certifications.map((c) => (
+          <li><span class="font-medium">{c.name}</span><br /><span class="text-muted text-xs font-mono">{c.org} · {c.date}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2">{t(lang, 'skills.title')}</h2>
+      <dl class="space-y-4 text-sm">
+        {skills.map((s) => (
+          <div><dt class="eyebrow mb-1">{s.group[lang]}</dt><dd class="font-mono text-xs leading-6">{s.items.join(' · ')}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" class="scroll-mt-6">
+    <h2 class="h2">{t(lang, 'contact.title')}</h2>
+    <p class="mb-3">{t(lang, 'contact.text')}</p>
+    <p class="flex flex-wrap gap-5">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+      <a href={profile.github}>GitHub</a>
+    </p>
+  </section>
+
+  <script>
+    const box = document.getElementById('filters');
+    if (box) {
+      box.hidden = false;
+      const rows = document.querySelectorAll<HTMLElement>('tr[data-tracks]');
+      box.addEventListener('click', (ev) => {
+        const b = (ev.target as HTMLElement).closest('button');
+        if (!b) return;
+        const tr = b.dataset.track!;
+        box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        rows.forEach((r) => (r.hidden = tr !== 'all' && !r.dataset.tracks!.split(' ').includes(tr)));
+      });
+    }
+  </script>
+</Base>

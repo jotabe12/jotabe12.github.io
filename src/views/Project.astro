@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StatusTag from '../components/StatusTag.astro';
+import { t, home, projectUrl, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props { lang: Lang; entry: CollectionEntry<'projects'> }
+const { lang, entry } = Astro.props;
+const p = entry.data;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+<Base lang={lang} title={`${p.title[lang]} · ${profile.name}`} description={p.tagline[lang]} alt={projectUrl(other, entry.id)}>
+  <p class="mb-8 text-sm"><a href={`${home(lang)}#proyectos`}>{t(lang, 'p.back')}</a></p>
+  <header class="mb-10">
+    <StatusTag lang={lang} status={p.status} />
+    <h1 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight mt-3 mb-4">{p.title[lang]}</h1>
+    <p class="text-lg max-w-2xl">{p.tagline[lang]}</p>
+  </header>
+
+  <dl class="grid sm:grid-cols-3 gap-4 border-y border-rule py-4 mb-10 text-sm">
+    <div><dt class="eyebrow">{t(lang, 'p.term')}</dt><dd class="font-mono">{p.term}</dd></div>
+    {p.course && <div class="sm:col-span-2"><dt class="eyebrow">{t(lang, 'p.course')}</dt><dd>{p.course}</dd></div>}
+    <div class="sm:col-span-3"><dt class="eyebrow">{t(lang, 'p.role')}</dt><dd>{p.role[lang]}</dd></div>
+  </dl>
+
+  {p.metrics.length > 0 && (
+    <section class="mb-12">
+      <h2 class="h2">{t(lang, 'p.metrics')}</h2>
+      <div class="grid sm:grid-cols-2 gap-8">
+        {p.metrics.map((m) => (
+          <div>
+            <p class="font-serif text-4xl font-semibold text-accent">{m.value}</p>
+            <p class="text-sm">{m.label[lang]}{m.baseline && <span class="text-muted"> · {t(lang, 'p.vs')} {m.baseline[lang]}</span>}</p>
+            <p class="font-mono text-[11px] text-muted mt-1">{t(lang, 'p.source')}: {m.source}</p>
+          </div>
+        ))}
+      </div>
+      {p.note && (
+        <aside class="mt-8 border-l-2 border-accent pl-4 text-sm">
+          <p class="eyebrow mb-1">{t(lang, 'p.note')}</p>
+          <p>{p.note[lang]}</p>
+        </aside>
+      )}
+    </section>
+  )}
+  {p.metrics.length === 0 && p.note && (
+    <aside class="mb-12 border-l-2 border-accent pl-4 text-sm"><p class="eyebrow mb-1">{t(lang, 'p.note')}</p><p>{p.note[lang]}</p></aside>
+  )}
+
+  <section class="mb-12 grid gap-10 sm:grid-cols-2">
+    <div><h2 class="h2">{t(lang, 'p.problem')}</h2><p>{p.problem[lang]}</p></div>
+    <div><h2 class="h2">{t(lang, 'p.approach')}</h2><p>{p.approach[lang]}</p></div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="h2">{t(lang, 'p.contributions')}</h2>
+    <ul class="list-disc pl-5 space-y-1">{p.contributions[lang].map((c) => <li>{c}</li>)}</ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="h2">{t(lang, 'p.stack')}</h2>
+    <p class="font-mono text-sm leading-7">{p.stack.join(' · ')}</p>
+  </section>
+
+  {p.roadmap && (
+    <section class="mb-12">
+      <h2 class="h2">{t(lang, 'p.roadmap')}</h2>
+      <ul class="list-disc pl-5 space-y-1">{p.roadmap.map((r) => <li>{r[lang]}</li>)}</ul>
+    </section>
+  )}
+
+  <section class="grid gap-10 sm:grid-cols-2">
+    <div>
+      <h2 class="h2">{t(lang, 'p.links')}</h2>
+      {p.links.length > 0 ? (
+        <ul class="space-y-1">{p.links.map((l) => <li><a href={l.url}>{t(lang, `link.${l.kind}`)}{l.label && ` (${l.label})`}</a></li>)}</ul>
+      ) : (
+        <p class="text-sm text-muted">{t(lang, 'p.noLinks')}</p>
+      )}
+    </div>
+    {p.team && p.team.credits.length > 0 && (
+      <div>
+        <h2 class="h2">{t(lang, 'p.team')}</h2>
+        <ul class="text-sm space-y-1">{p.team.credits.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    )}
+  </section>
+</Base>

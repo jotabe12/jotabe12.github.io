@@ -1,0 +1,312 @@
+[
+  {
+    "id": "sidpol",
+    "order": 1,
+    "title": { "es": "SIDPOL — Random Forest distribuido", "en": "SIDPOL — Distributed Random Forest" },
+    "tagline": {
+      "es": "Pipeline concurrente en Go y Random Forest distribuido en 3 nodos para predecir la modalidad de 1,987,556 denuncias de Lima y Callao.",
+      "en": "Concurrent Go pipeline and a Random Forest distributed over 3 nodes to predict the type of 1,987,556 police reports in Lima and Callao."
+    },
+    "status": "architecture",
+    "evidence": 1,
+    "tracks": ["software", "ia-ds", "data-bi"],
+    "term": "2026-2",
+    "course": "Programación Concurrente y Distribuida (CC65), UPC",
+    "context": "academico",
+    "team": { "size": 3, "credits": ["KarimS21", "Tomás Pastor Salazar"] },
+    "role": { "es": "Autor principal del entregable final (24 de 38 commits).", "en": "Lead author of the final deliverable (24 of 38 commits)." },
+    "problem": {
+      "es": "Estimar la modalidad más probable de una denuncia por distrito y periodo para apoyar la planificación del patrullaje, con 7,509,690 denuncias nacionales (2018 – 2026) del SIDPOL-MININTER y población del INEI.",
+      "en": "Estimate the most likely crime type per district and period to support patrol planning, using 7,509,690 national reports (2018 – 2026) from SIDPOL-MININTER and INEI population data."
+    },
+    "approach": {
+      "es": "Ingesta concurrente en Go (lector, cola con backpressure, pool de workers y recolector), coordinador HTTP/TCP y 3 nodos que entrenan 32 árboles sobre shards estratificados con voto suave ponderado. Validación temporal estricta: 2018–2025 para entrenar y 2026 como prueba única.",
+      "en": "Concurrent Go ingestion (reader, backpressured queue, worker pool and collector), an HTTP/TCP coordinator and 3 nodes training 32 trees on stratified shards with weighted soft voting. Strict temporal validation: 2018–2025 for training and 2026 as a single held-out test."
+    },
+    "contributions": {
+      "es": [
+        "API REST con JWT HS256 y PBKDF2-HMAC-SHA256, roles, CORS con lista blanca y límite de intentos de login por IP.",
+        "WebSocket RFC 6455 propio para métricas del sistema y logs por nodo.",
+        "SPA en React servida por nginx: predicción, entrenamiento, evaluación, clúster y logs.",
+        "Docker Compose con 7 contenedores en 3 redes, más un servicio de pruebas de carga.",
+        "Detección y retiro de una variable con fuga de información que inflaba la exactitud."
+      ],
+      "en": [
+        "REST API with JWT HS256 and PBKDF2-HMAC-SHA256, roles, allow-listed CORS and per-IP login rate limiting.",
+        "Hand-written RFC 6455 WebSocket for system metrics and per-node logs.",
+        "React SPA served by nginx: prediction, training, evaluation, cluster and logs.",
+        "Docker Compose with 7 containers on 3 networks, plus a load-testing service.",
+        "Found and removed a leaking feature that was inflating accuracy."
+      ]
+    },
+    "metrics": [
+      { "value": "49.10 %", "label": { "es": "exactitud en prueba 2026", "en": "accuracy on 2026 test set" }, "baseline": { "es": "38.82 % clase mayoritaria", "en": "38.82 % majority class" }, "source": "Informe TB2, repo SIDPOL (tb2/)" },
+      { "value": "88.32 %", "label": { "es": "exactitud top-3", "en": "top-3 accuracy" }, "source": "Informe TB2, repo SIDPOL (tb2/)" },
+      { "value": "25.18×", "label": { "es": "speedup de entrenamiento (3 nodos × 8 goroutines)", "en": "training speedup (3 nodes × 8 goroutines)" }, "baseline": { "es": "5,821 ms → 231 ms", "en": "5,821 ms → 231 ms" }, "source": "Informe TB2, repo SIDPOL (tb2/)" },
+      { "value": "7 ms", "label": { "es": "p95 con caché Redis, 100 clientes, 0 errores", "en": "p95 with Redis cache, 100 clients, 0 errors" }, "baseline": { "es": "59 ms sin caché", "en": "59 ms without cache" }, "source": "Pruebas de carga del TB2, repo SIDPOL" }
+    ],
+    "note": {
+      "es": "El modelo apenas supera la persistencia (49.02 %) y priorizar 10 distritos con él rinde igual que el ranking sin modelo (54.0 % vs 54.1 % de delitos de calle). Se reporta tal cual: el valor está en la ingeniería distribuida y en la evaluación honesta.",
+      "en": "The model barely beats persistence (49.02 %), and prioritising 10 districts with it performs the same as the model-free ranking (54.0 % vs 54.1 % of street crime). Reported as is: the value lies in the distributed engineering and honest evaluation."
+    },
+    "stack": ["Go", "goroutines", "channels", "Random Forest", "Docker Compose", "MongoDB", "Redis", "React", "nginx", "JWT", "WebSocket", "OpenAPI"],
+    "links": [{ "kind": "repo", "url": "https://github.com/jotabe12/CC65-TB2-Grupo3-RandomForest-Denuncias/tree/main/tb2" }]
+  },
+  {
+    "id": "aldimi",
+    "order": 2,
+    "title": { "es": "ALDIMI Predict — ML para un albergue de niños con cáncer", "en": "ALDIMI Predict — ML for a children's cancer shelter" },
+    "tagline": {
+      "es": "Seis modelos de prioridad de atención, stock crítico, demanda y donaciones, con pruebas anti-fuga y exportación a ONNX servida desde Rust.",
+      "en": "Six models for care priority, critical stock, demand and donations, with anti-leakage tests and ONNX export served from Rust."
+    },
+    "status": "architecture",
+    "evidence": 3,
+    "tracks": ["ia-ds", "data-bi"],
+    "term": "2026-1",
+    "course": "Machine Learning (1ACC0057), UPC",
+    "context": "academico",
+    "role": { "es": "EDA, preprocesamiento, entrenamiento y evaluación de los 6 modelos y exportación a ONNX.", "en": "EDA, preprocessing, training and evaluation of the 6 models, and ONNX export." },
+    "problem": {
+      "es": "El Albergue Divina Misericordia planea pasar de ~50 a 100 familias y necesitaba reemplazar el triaje empírico y el control de inventario en papel.",
+      "en": "The Divina Misericordia shelter plans to grow from ~50 to 100 families and needed to replace empirical triage and paper-based inventory control."
+    },
+    "approach": {
+      "es": "CRISP-DM con datos sintéticos calibrados (10,000 pacientes, 18,000 registros de consumo). ColumnTransformer compatible con ONNX, validación estratificada y TimeSeriesSplit, prueba automática anti-fuga con pytest y búsqueda de hiperparámetros entre árbol, Random Forest y XGBoost.",
+      "en": "CRISP-DM on calibrated synthetic data (10,000 patients, 18,000 consumption records). ONNX-compatible ColumnTransformer, stratified and TimeSeriesSplit validation, an automated pytest anti-leakage check and hyperparameter search across tree, Random Forest and XGBoost."
+    },
+    "contributions": {
+      "es": [
+        "Pipeline de preprocesamiento sin fuga y prueba test_no_leakage.py.",
+        "Entrenamiento y evaluación de los 6 modelos con RandomizedSearchCV.",
+        "Exportación a ONNX con registro de modelos para un backend en Rust (Axum + ONNX Runtime, < 25 MB de RAM)."
+      ],
+      "en": [
+        "Leak-free preprocessing pipeline and the test_no_leakage.py check.",
+        "Training and evaluation of the 6 models with RandomizedSearchCV.",
+        "ONNX export with a model registry for a Rust backend (Axum + ONNX Runtime, < 25 MB RAM)."
+      ]
+    },
+    "metrics": [
+      { "value": "97.0 %", "label": { "es": "recall de stock crítico a 7 días (XGBoost)", "en": "7-day critical-stock recall (XGBoost)" }, "baseline": { "es": "meta ≥ 90 %", "en": "target ≥ 90 %" }, "source": "Informe final ALDIMI Predict" },
+      { "value": "0.836", "label": { "es": "R² de demanda de consumo", "en": "R² for consumption demand" }, "source": "Informe final ALDIMI Predict" },
+      { "value": "0.7617", "label": { "es": "F1-macro de prioridad de atención, 0 casos Alto como Bajo", "en": "care-priority macro F1, 0 High cases as Low" }, "source": "Informe final ALDIMI Predict" }
+    ],
+    "note": {
+      "es": "Los datos son sintéticos calibrados. La duración de estadía no se puede predecir sin datos clínicos (R² −0.014) y así se documentó.",
+      "en": "Data is calibrated synthetic data. Length of stay cannot be predicted without clinical data (R² −0.014), and this was documented."
+    },
+    "stack": ["Python", "scikit-learn", "XGBoost", "ONNX", "pytest", "Rust (Axum)", "React", "Vite", "Supabase", "Docker"],
+    "links": [],
+    "roadmap": [{ "es": "Copia propia con créditos e inferencia en el navegador con onnxruntime-web.", "en": "Own copy with credits and in-browser inference with onnxruntime-web." }]
+  },
+  {
+    "id": "ecovision",
+    "order": 3,
+    "title": { "es": "EcoVision Perú — clasificador de plásticos", "en": "EcoVision Peru — plastic type classifier" },
+    "tagline": {
+      "es": "Transfer learning con MobileNetV2 para reconocer 5 tipos de plástico reciclable.",
+      "en": "Transfer learning with MobileNetV2 to recognise 5 recyclable plastic types."
+    },
+    "status": "in-progress",
+    "evidence": 3,
+    "tracks": ["ia-ds"],
+    "term": "2025-2",
+    "course": "Procesamiento de Imágenes (1ACC0235), UPC",
+    "context": "academico",
+    "team": { "size": 5, "credits": ["Fong", "Rojas", "Gamero", "Villanueva"] },
+    "role": { "es": "Coautor del modelo y del informe.", "en": "Co-author of the model and report." },
+    "problem": {
+      "es": "Separar plásticos reciclables (PET, PE, PC, PP, PS) de forma automática, con la meta de un dispositivo portátil que funcione en condiciones reales.",
+      "en": "Automatically sort recyclable plastics (PET, PE, PC, PP, PS), aiming at a portable device that works in real conditions."
+    },
+    "approach": {
+      "es": "Limpieza del dataset (3,164 → ~1,790 imágenes balanceadas), baseline clásico con 245 features y Random Forest, y fine-tuning de MobileNetV2 desde la capa 100 con aumento de datos y prioridad al F1.",
+      "en": "Dataset cleaning (3,164 → ~1,790 balanced images), a classical baseline with 245 features and Random Forest, and MobileNetV2 fine-tuning from layer 100 with augmentation and an F1-first criterion."
+    },
+    "contributions": {
+      "es": ["EDA y baseline clásico.", "Iteraciones de fine-tuning hasta una versión estable.", "Redacción del informe técnico."],
+      "en": ["EDA and classical baseline.", "Fine-tuning iterations up to a stable version.", "Technical report writing."]
+    },
+    "metrics": [
+      { "value": "~98 %", "label": { "es": "precisión estable (informe final)", "en": "stable precision (final report)" }, "baseline": { "es": "~55 % Random Forest clásico", "en": "~55 % classical Random Forest" }, "source": "Informe final EcoVision" },
+      { "value": "0.94", "label": { "es": "F1 macro en validación (n = 1,655)", "en": "validation macro F1 (n = 1,655)" }, "source": "Notebook del proyecto" }
+    ],
+    "stack": ["Python", "TensorFlow/Keras", "MobileNetV2", "OpenCV", "scikit-learn"],
+    "links": [],
+    "roadmap": [
+      { "es": "Repo propio ecovision-peru con créditos al equipo y model card.", "en": "Own ecovision-peru repo with team credits and a model card." },
+      { "es": "Inferencia en el navegador con TensorFlow.js y evaluación en el conjunto de prueba.", "en": "In-browser inference with TensorFlow.js and test-set evaluation." }
+    ]
+  },
+  {
+    "id": "kenken",
+    "order": 4,
+    "title": { "es": "KenKen — visión + CP-SAT", "en": "KenKen — vision + CP-SAT" },
+    "tagline": {
+      "es": "De la foto de un tablero a su solución: OpenCV y una CNN leen la grilla, OR-Tools CP-SAT la resuelve.",
+      "en": "From a photo of a board to its solution: OpenCV and a CNN read the grid, OR-Tools CP-SAT solves it."
+    },
+    "status": "architecture",
+    "evidence": 1,
+    "tracks": ["ia-ds", "software"],
+    "term": "2026-2",
+    "course": "Tópicos en Ciencias de la Computación (1ACC0058), UPC",
+    "context": "academico",
+    "team": { "size": 3, "credits": ["Alexander Miranda (Alexc0dex)", "Leonardo Juscamayta (MayYTa)"] },
+    "role": { "es": "Solver con CP-SAT e integración end-to-end.", "en": "CP-SAT solver and end-to-end integration." },
+    "problem": {
+      "es": "Reconocer tableros KenKen de 3×3 a 9×9 desde una imagen y resolverlos automáticamente.",
+      "en": "Recognise 3×3 to 9×9 KenKen boards from an image and solve them automatically."
+    },
+    "approach": {
+      "es": "Cuadrado latino con AddAllDifferent y combinaciones válidas por jaula con AddAllowedAssignments; la visión detecta la grilla y una CNN en PyTorch reconoce dígitos y operaciones.",
+      "en": "Latin square with AddAllDifferent and valid per-cage combinations with AddAllowedAssignments; vision detects the grid and a PyTorch CNN reads digits and operators."
+    },
+    "contributions": {
+      "es": ["Solver CP-SAT (fase 2).", "CLI main.py que integra visión, solver y renderizado (fase 3).", "Benchmark del solver e imágenes resueltas para pruebas."],
+      "en": ["CP-SAT solver (phase 2).", "main.py CLI wiring vision, solver and renderer (phase 3).", "Solver benchmark and solved test images."]
+    },
+    "metrics": [],
+    "note": { "es": "El generador de tableros sintéticos es una adaptación de un proyecto open-source de terceros.", "en": "The synthetic board generator is adapted from a third-party open-source project." },
+    "stack": ["Python", "OpenCV", "PyTorch", "OR-Tools CP-SAT", "FastAPI", "Streamlit", "Docker"],
+    "links": [{ "kind": "repo", "url": "https://github.com/MayYTa/kenken-cv_project/tree/fase-3-digital", "label": "fase-3-digital" }]
+  },
+  {
+    "id": "nlp-tmdb",
+    "order": 5,
+    "title": { "es": "Géneros de películas con NLP", "en": "Movie genre classification with NLP" },
+    "tagline": {
+      "es": "Clasificador de 6 géneros sobre 4,803 películas de TMDB para recomendación basada en contenido.",
+      "en": "6-genre classifier over 4,803 TMDB movies to support content-based recommendation."
+    },
+    "status": "architecture",
+    "evidence": 2,
+    "tracks": ["ia-ds", "data-bi"],
+    "term": "2026-1",
+    "course": "Aplicaciones de Data Science (1ACC0219), UPC",
+    "context": "academico",
+    "team": { "size": 3, "credits": ["Johan Quispe Quintana", "Juan José Rodríguez Velásquez"] },
+    "role": { "es": "Pipeline NLP, frontend y exportación del modelo.", "en": "NLP pipeline, frontend and model export." },
+    "problem": {
+      "es": "Asignar género a películas nuevas sin historial de usuarios (cold start).",
+      "en": "Assign genres to new movies with no user history (cold start)."
+    },
+    "approach": {
+      "es": "Texto enriquecido (título, tagline, sinopsis, keywords, productoras), lematización con spaCy, TF-IDF y comparación de modelos.",
+      "en": "Enriched text (title, tagline, overview, keywords, studios), spaCy lemmatisation, TF-IDF and model comparison."
+    },
+    "contributions": {
+      "es": ["Limpieza y lematización.", "Comparación de modelos y elección de LinearSVC.", "App de demostración (app.py)."],
+      "en": ["Cleaning and lemmatisation.", "Model comparison and LinearSVC selection.", "Demo app (app.py)."]
+    },
+    "metrics": [
+      { "value": "61.59 %", "label": { "es": "exactitud LinearSVC", "en": "LinearSVC accuracy" }, "source": "Informe y notebook del TF (repo CC219)" },
+      { "value": "0.5412", "label": { "es": "F1 macro", "en": "macro F1" }, "baseline": { "es": "meta 0.60, no alcanzada", "en": "target 0.60, not reached" }, "source": "Informe y notebook del TF (repo CC219)" }
+    ],
+    "stack": ["Python", "scikit-learn", "spaCy", "NLTK", "TF-IDF", "LinearSVC"],
+    "links": [{ "kind": "repo", "url": "https://github.com/JUANRV27/CC219-TF-2026-1-CC92" }]
+  },
+  {
+    "id": "asclepius",
+    "order": 6,
+    "title": { "es": "Asclepius — seguimiento post-cirugía bariátrica", "en": "Asclepius — post-bariatric surgery follow-up" },
+    "tagline": {
+      "es": "Panel clínico web y app Flutter con asistente RAG, desplegados con HTTPS.",
+      "en": "Clinical web panel and Flutter app with a RAG assistant, deployed over HTTPS."
+    },
+    "status": "architecture",
+    "evidence": 3,
+    "tracks": ["software"],
+    "term": "2026-2",
+    "course": "Gerencia de Proyectos en Computación (1ASI0727), UPC",
+    "context": "academico",
+    "team": { "credits": ["Leonardo Juscamayta (RAG)"] },
+    "role": { "es": "Ingeniero de Desarrollo Backend.", "en": "Backend Development Engineer." },
+    "problem": {
+      "es": "Dar seguimiento clínico y nutricional a pacientes tras una cirugía bariátrica, con datos sensibles protegidos.",
+      "en": "Provide clinical and nutritional follow-up after bariatric surgery while protecting sensitive data."
+    },
+    "approach": {
+      "es": "Gestión híbrida PMBOK + Scrum. Next.js y Payload CMS como backend, app Flutter para pacientes y un asistente RAG con guías clínicas oficiales.",
+      "en": "Hybrid PMBOK + Scrum management. Next.js and Payload CMS as backend, a Flutter patient app and a RAG assistant grounded on official clinical guidelines."
+    },
+    "contributions": {
+      "es": [
+        "Endpoints de bitácora y prescripciones, y aislamiento de pacientes por especialista.",
+        "Anonimización de datos sensibles antes de consultar el LLM (Ley N.° 29733).",
+        "Datos semilla multi-escenario y despliegue con HTTPS."
+      ],
+      "en": [
+        "Logbook and prescription endpoints, and per-specialist patient isolation.",
+        "Anonymisation of sensitive data before querying the LLM (Peruvian Law 29733).",
+        "Multi-scenario seed data and HTTPS deployment."
+      ]
+    },
+    "metrics": [],
+    "stack": ["TypeScript", "Next.js", "Payload CMS", "SQLite", "Flutter", "Groq", "Caddy"],
+    "links": []
+  },
+  {
+    "id": "nutria",
+    "order": 7,
+    "title": { "es": "NutrIA — planificación de comidas", "en": "NutrIA — meal planning platform" },
+    "tagline": {
+      "es": "Plataforma web de alimentación saludable con Spring Boot y Angular.",
+      "en": "Healthy-eating web platform built with Spring Boot and Angular."
+    },
+    "status": "architecture",
+    "evidence": 1,
+    "tracks": ["software"],
+    "term": "2026-1",
+    "course": "Ingeniería de Software (1ACC0236), UPC",
+    "context": "academico",
+    "role": { "es": "Coautor: módulo de perfil en backend y pantallas en Angular.", "en": "Co-author: backend profile module and Angular screens." },
+    "problem": { "es": "Ayudar a planificar comidas según preferencias y métricas de cada persona.", "en": "Help people plan meals around their preferences and metrics." },
+    "approach": {
+      "es": "Arquitectura por bounded contexts en Spring Boot 4 (Java 21) con PostgreSQL 16 y frontend en Angular 21.",
+      "en": "Bounded-context architecture on Spring Boot 4 (Java 21) with PostgreSQL 16 and an Angular 21 frontend."
+    },
+    "contributions": {
+      "es": ["Bounded context de perfil: favoritos, métricas, preferencias y peso (controllers, services, DTOs, repositories).", "Pantallas de Perfil nutricional y Favoritos en Angular.", "Integración vía PR #11."],
+      "en": ["Profile bounded context: favourites, metrics, preferences and weight (controllers, services, DTOs, repositories).", "Nutrition profile and Favourites screens in Angular.", "Merged via PR #11."]
+    },
+    "metrics": [],
+    "stack": ["Java 21", "Spring Boot 4", "Angular 21", "PostgreSQL 16"],
+    "links": [
+      { "kind": "repo", "url": "https://github.com/TF-ConsultorIA/NutrIA-backend", "label": "backend" },
+      { "kind": "repo", "url": "https://github.com/TF-ConsultorIA/NutrIA-frontend", "label": "frontend" }
+    ]
+  },
+  {
+    "id": "viviestu",
+    "order": 8,
+    "title": { "es": "ViviEstu — vivienda para universitarios", "en": "ViviEstu — student housing finder" },
+    "tagline": {
+      "es": "Web responsive para buscar vivienda, comparar zonas y reservar visitas.",
+      "en": "Responsive website to find housing, compare neighbourhoods and book visits."
+    },
+    "status": "live",
+    "evidence": 1,
+    "tracks": ["software"],
+    "term": "2025-2",
+    "course": "IHC y Programación Web (1ACC0237), UPC",
+    "context": "academico",
+    "role": { "es": "Autor principal.", "en": "Lead author." },
+    "problem": { "es": "Los universitarios que se mudan a Lima no tienen una forma simple de comparar zonas y alojamientos.", "en": "Students moving to Lima lack a simple way to compare areas and housing." },
+    "approach": {
+      "es": "Diseño centrado en el usuario con registro, perfil, reservas, foro, reseñas y comparador de zonas (seguridad, tráfico), desplegado en Vercel.",
+      "en": "User-centred design with sign-up, profile, bookings, forum, reviews and an area comparator (safety, traffic), deployed on Vercel."
+    },
+    "contributions": {
+      "es": ["Maquetación responsive (≤ 768 px y ≤ 480 px).", "Lógica de sesión, perfil y reservas en JavaScript.", "Despliegue en Vercel."],
+      "en": ["Responsive layout (≤ 768 px and ≤ 480 px).", "Session, profile and booking logic in JavaScript.", "Deployment on Vercel."]
+    },
+    "metrics": [],
+    "stack": ["HTML", "CSS", "JavaScript", "Vercel"],
+    "links": [
+      { "kind": "demo", "url": "https://ihc-live-web.vercel.app" },
+      { "kind": "repo", "url": "https://github.com/jotabe12/ihc_live_web" }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+---
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; status: 'live' | 'architecture' | 'in-progress' }
+const { lang, status } = Astro.props;
+const dot = { live: 'bg-accent', architecture: 'bg-fg/50', 'in-progress': 'border border-accent' }[status];
+---
+<span class="inline-flex items-center gap-2 font-mono text-xs">
+  <span class={`inline-block size-2 rounded-full ${dot}`} aria-hidden="true"></span>{t(lang, `status.${status}`)}
+</span>

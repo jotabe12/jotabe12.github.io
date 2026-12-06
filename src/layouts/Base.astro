@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { t, home, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Ruta equivalente en el otro idioma */
+  alt: string;
+}
+const { lang, title, description, alt } = Astro.props;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altUrl = new URL(alt, Astro.site);
+const h = home(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={altUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_PE' : 'en_US'} />
+    <meta name="theme-color" content="#1B365D" />
+    <script is:inline>
+      (() => {
+        const s = localStorage.getItem('theme');
+        if (s === 'dark' || (!s && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">Skip</a>
+    <header class="border-b border-rule">
+      <nav class="mx-auto max-w-4xl px-5 py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <a href={h} class="font-serif text-base font-semibold no-underline mr-auto">{profile.name}</a>
+        <a href={`${h}#proyectos`} class="no-underline hover:underline">{t(lang, 'nav.projects')}</a>
+        <a href={`${h}#experiencia`} class="no-underline hover:underline">{t(lang, 'nav.experience')}</a>
+        <a href={`${h}#contacto`} class="no-underline hover:underline">{t(lang, 'nav.contact')}</a>
+        <a href={alt} hreflang={other} lang={other} aria-label={t(lang, 'lang.otherLabel')} class="font-mono text-xs no-underline border border-rule px-2 py-1 hover:border-accent" data-lang={other}>{t(lang, 'lang.other')}</a>
+        <button id="theme" type="button" aria-label={t(lang, 'theme.toggle')} class="font-mono text-xs border border-rule px-2 py-1 hover:border-accent cursor-pointer">
+          <span class="dark:hidden">◐ Dark</span><span class="hidden dark:inline">◑ Light</span>
+        </button>
+      </nav>
+    </header>
+    <main id="main" class="mx-auto max-w-4xl px-5 py-12">
+      <slot />
+    </main>
+    <footer class="border-t border-rule">
+      <div class="mx-auto max-w-4xl px-5 py-6 text-xs text-muted font-mono flex flex-wrap gap-4 justify-between">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <a href="https://github.com/jotabe12/jotabe12.github.io">{t(lang, 'footer.built')}</a>
+      </div>
+    </footer>
+    <script is:inline>
+      document.getElementById('theme').addEventListener('click', () => {
+        const d = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', d ? 'dark' : 'light');
+      });
+      document.querySelectorAll('[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang)),
+      );
+    </script>
+  </body>
+</html>
