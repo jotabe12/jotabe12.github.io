@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 .claude/
 repos/
+
+# Notas locales y privadas (viven en el repo privado jotabe12/centro-de-mando)
+CLAUDE.md
+CLAUDE.local.md
+docs/FASES.md
+NOTAS*.md

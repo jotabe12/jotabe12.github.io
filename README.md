@@ -10,4 +10,4 @@ Hecho con Astro, TypeScript y Tailwind CSS. Contenido bilingüe validado con Zod
 npm install && npm run dev
 ```
 
-Notas para agentes y colaboradores: [AGENTS.md](AGENTS.md).
+Guía técnica para agentes y colaboradores: [AGENTS.md](AGENTS.md).
