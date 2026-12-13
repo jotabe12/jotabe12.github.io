@@ -71,6 +71,7 @@ export const education = {
 
 export const certifications = [
   { name: 'Diploma de Alta Especialización en Business Intelligence con Power BI (220 h, nota 20/20)', org: 'UNMSM', date: '03/2024' },
+  { name: 'Programa especializado Lean Six Sigma (4 cursos)', org: 'Tec de Monterrey · Coursera', date: '12/2026' },
   { name: 'Fintech Startups in Emerging Markets — Specialization (4 courses)', org: 'University of Cape Town · Coursera', date: '06/2025' },
   { name: 'Programa UPC HTB de Ciberseguridad Ofensiva (30 h)', org: 'UPC · ISACA Lima Chapter', date: '11/2024' },
   { name: 'Introduction to MongoDB', org: 'MongoDB University', date: '11/2024' },
