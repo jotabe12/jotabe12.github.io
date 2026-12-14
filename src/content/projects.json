@@ -155,8 +155,8 @@
       "en": "The Divina Misericordia shelter plans to grow from ~50 to 100 families and needed to replace empirical triage and paper-based inventory control."
     },
     "approach": {
-      "es": "CRISP-DM con datos sintéticos calibrados (10,000 pacientes, 18,000 registros de consumo). ColumnTransformer compatible con ONNX, validación estratificada y TimeSeriesSplit, prueba automática anti-fuga con pytest y búsqueda de hiperparámetros entre árbol, Random Forest y XGBoost.",
-      "en": "CRISP-DM on calibrated synthetic data (10,000 patients, 18,000 consumption records). ONNX-compatible ColumnTransformer, stratified and TimeSeriesSplit validation, an automated pytest anti-leakage check and hyperparameter search across tree, Random Forest and XGBoost."
+      "es": "CRISP-DM con datos sintéticos calibrados (10,000 pacientes, 18,000 registros de consumo). ColumnTransformer compatible con ONNX, partición estratificada y corte temporal en las series, prueba automática anti-fuga con pytest y comparación de árbol, Random Forest y XGBoost. Las métricas se reproducen desde el repo.",
+      "en": "CRISP-DM on calibrated synthetic data (10,000 patients, 18,000 consumption records). ONNX-compatible ColumnTransformer, stratified split and a temporal cut for the time series, an automated pytest anti-leakage check and a comparison of tree, Random Forest and XGBoost. The metrics are reproducible from the repo."
     },
     "contributions": {
       "es": [
@@ -180,10 +180,10 @@
           "en": "7-day critical-stock recall (XGBoost)"
         },
         "baseline": {
-          "es": "meta ≥ 90 %",
-          "en": "target ≥ 90 %"
+          "es": "meta ≥ 90 %; el 87.5 % de los días de test son críticos (F1-macro 0.906)",
+          "en": "target ≥ 90 %; 87.5 % of test days are critical (macro F1 0.906)"
         },
-        "source": "Informe final ALDIMI Predict"
+        "source": "Presentación final ALDIMI Predict, reproducida en evidencia/RESULTADOS.md"
       },
       {
         "value": "0.836",
@@ -191,7 +191,7 @@
           "es": "R² de demanda de consumo",
           "en": "R² for consumption demand"
         },
-        "source": "Informe final ALDIMI Predict"
+        "source": "Presentación final ALDIMI Predict, reproducida en evidencia/RESULTADOS.md"
       },
       {
         "value": "0.7617",
@@ -199,12 +199,12 @@
           "es": "F1-macro de prioridad de atención, 0 casos Alto como Bajo",
           "en": "care-priority macro F1, 0 High cases as Low"
         },
-        "source": "Informe final ALDIMI Predict"
+        "source": "Presentación final ALDIMI Predict, reproducida en evidencia/RESULTADOS.md"
       }
     ],
     "note": {
-      "es": "Los datos son sintéticos calibrados. La duración de estadía no se puede predecir sin datos clínicos (R² −0.014) y así se documentó.",
-      "en": "Data is calibrated synthetic data. Length of stay cannot be predicted without clinical data (R² −0.014), and this was documented."
+      "es": "Los datos son sintéticos calibrados. En la versión evaluada, el stock crítico es una regla del mismo día: el modelo la reproduce, pero no anticipa quiebres (una prueba lo documenta y la versión del 8/7 lo corrige). La duración de estadía no se puede predecir sin datos clínicos (R² −0.014) y así se documentó.",
+      "en": "Data is calibrated synthetic data. In the evaluated version, critical stock is a same-day rule: the model reproduces it but does not anticipate stock-outs (a test documents this and the 8 July version fixes it). Length of stay cannot be predicted without clinical data (R² −0.014), and this was documented."
     },
     "stack": [
       "Python",
@@ -529,14 +529,14 @@
         "Autenticación con JWT en cookie y aislamiento por rol paciente/especialista; CORS en middleware.",
         "Reglas clínicas en el servidor: fases post-operatorias, alertas por síntomas e hidratación, metas e IMC.",
         "API de prescripciones, panel del especialista (asignación de pacientes, exportación CSV) e integración del asistente con la app (Groq).",
-        "Anonimización de datos sensibles antes de consultar el LLM (Ley N.° 29733), datos semilla y despliegue con HTTPS en Oracle Cloud."
+        "Minimización de datos de salud antes de consultar el LLM, sin nombre ni identificadores (Ley N.° 29733), datos semilla y despliegue con HTTPS en Oracle Cloud."
       ],
       "en": [
         "Payload data model: users, daily logs, prescriptions and assistant history.",
         "JWT-in-cookie authentication and patient/specialist role isolation; CORS middleware.",
         "Server-side clinical rules: post-op phases, symptom and hydration alerts, goals and BMI.",
         "Prescriptions API, specialist dashboard (patient assignment, CSV export) and assistant–app integration (Groq).",
-        "Anonymised sensitive data before LLM calls (Peru Law 29733), seed data and HTTPS deployment on Oracle Cloud."
+        "Health-data minimisation before LLM calls, with no name or identifiers (Peru Law 29733), seed data and HTTPS deployment on Oracle Cloud."
       ]
     },
     "metrics": [],
