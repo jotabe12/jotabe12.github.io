@@ -147,8 +147,8 @@
     "course": "Machine Learning (1ACC0057), UPC",
     "context": "academico",
     "role": {
-      "es": "Datos, EDA e insights, metodología y sustento de resultados; apoyo en la migración a la app web.",
-      "en": "Data, EDA and insights, methodology and results justification; helped migrate to the web app."
+      "es": "Datos y evaluación: limpieza, EDA, métricas de negocio, metodología y sustento de resultados; pruebas funcionales de la app web.",
+      "en": "Data and evaluation: cleaning, EDA, business metrics, methodology and results justification; functional testing of the web app."
     },
     "problem": {
       "es": "El Albergue Divina Misericordia planea pasar de ~50 a 100 familias y necesitaba reemplazar el triaje empírico y el control de inventario en papel.",
@@ -160,16 +160,18 @@
     },
     "contributions": {
       "es": [
-        "Limpieza de datos, EDA e insights sobre stock, consumo, estadías y donaciones.",
-        "Metodología del proyecto y sustento del alto desempeño de los modelos de alerta de stock y de demanda.",
+        "Limpieza e imputación de los datos de inventario y ocupación (nulos y fechas de vencimiento) y EDA sobre stock, consumo, estadías y donaciones: correlación ocupación–consumo de r ≈ 0.92.",
+        "Diseño de las métricas de negocio centradas en recall (metas de ≥ 85 % en prioridad Alta y ≥ 90 % en quiebre de stock), con F1-macro, MAE, RMSE y WMAPE en lugar del accuracy.",
+        "Metodología, informe de evaluación de desempeño (rúbrica ABET 5) y sustento de los resultados de los modelos de alerta de stock y de demanda.",
         "Análisis honesto de por qué los modelos de estadía y de donaciones rindieron poco.",
-        "Apoyo en la migración de la arquitectura a la aplicación web."
+        "Pruebas funcionales de la aplicación web junto al responsable del frontend: qué fallaba, qué faltaba y que se cumplieran las correcciones del profesor."
       ],
       "en": [
-        "Data cleaning, EDA and insights on stock, consumption, stays and donations.",
-        "Project methodology and justification of the strong stock-alert and demand models.",
+        "Cleaning and imputation of the inventory and occupancy data (nulls and expiry dates) and EDA on stock, consumption, stays and donations: occupancy–consumption correlation of r ≈ 0.92.",
+        "Designed recall-first business metrics (targets of ≥ 85 % for High priority and ≥ 90 % for stock-outs), using macro F1, MAE, RMSE and WMAPE instead of accuracy.",
+        "Methodology, the performance-evaluation report (ABET 5 rubric) and justification of the stock-alert and demand model results.",
         "Honest analysis of why the length-of-stay and donation models underperformed.",
-        "Helped migrate the architecture to the web application."
+        "Functional testing of the web app alongside the frontend lead: what broke, what was missing and whether the instructor's corrections were met."
       ]
     },
     "metrics": [
