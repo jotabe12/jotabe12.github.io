@@ -120,3 +120,60 @@
   .js .reveal { transform: none; transition: opacity .6s ease !important; }
   .progress { display: none; }
 }
+
+/* ===== Mejoras de IHC, responsive e impresión (21/12/2026) ===== */
+@layer base {
+  /* El header es sticky: los anclajes (#proyectos, #contacto…) no quedan tapados */
+  [id] { scroll-margin-top: 5.5rem; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { overflow-wrap: break-word; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+}
+
+/* Enlace para saltar al contenido (WCAG 2.4.1): visible solo con teclado */
+.skip {
+  position: absolute; left: .75rem; top: -4rem; z-index: 60;
+  background: var(--accent); color: var(--bg); padding: .65rem 1rem;
+  font-size: .875rem; text-decoration: none; transition: top .15s;
+}
+.skip:focus { top: .75rem; }
+
+/* Pantallas táctiles: objetivos de 44 px (WCAG 2.5.5) y sin estados hover "pegados" */
+@media (pointer: coarse) {
+  header nav a, header nav button { min-height: 44px; display: inline-flex; align-items: center; }
+  #filters button { min-height: 40px; }
+}
+@media (hover: none) {
+  .card:hover { transform: none; }
+  .hero::after, .card::before { display: none; }
+}
+
+/* Celulares angostos (320–360 px): menos aire lateral */
+@media (max-width: 360px) {
+  header nav, main, footer > div { padding-inline: 1rem; }
+}
+
+/* Versión para imprimir o guardar en PDF (reclutadores) */
+@media print {
+  @page { margin: 1.5cm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  header, footer, .progress, .marquee, .skip, #filters, #theme { display: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .hero::before, .hero::after, .card::before { display: none !important; }
+  .card, section, figure { break-inside: avoid; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #444; }
+  .ticker { height: auto; }
+  .ticker > span { animation: none !important; }
+}
+
+/* Celular: el header ocupa 2 filas, así que el margen de los anclajes crece;
+   las tablas se desplazan dentro de su caja en vez de ensanchar la página */
+@media (max-width: 639px) {
+  [id] { scroll-margin-top: 9rem; }
+  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 360px) {
+  .hero { margin-inline: -1rem; padding-inline: 1rem; }
+}
