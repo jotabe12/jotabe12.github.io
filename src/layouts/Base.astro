@@ -60,9 +60,9 @@ const h = home(lang);
         <a href={`${h}#proyectos`} class="no-underline hover:underline">{t(lang, 'nav.projects')}</a>
         <a href={`${h}#experiencia`} class="no-underline hover:underline">{t(lang, 'nav.experience')}</a>
         <a href={`${h}#contacto`} class="no-underline hover:underline">{t(lang, 'nav.contact')}</a>
-        <a href={alt} hreflang={other} lang={other} aria-label={t(lang, 'lang.otherLabel')} class="font-mono text-xs no-underline border border-rule px-2 py-1 hover:border-accent" data-lang={other}>{t(lang, 'lang.other')}</a>
-        <button id="theme" type="button" aria-pressed="false" aria-label={t(lang, 'theme.toggle')} class="font-mono text-xs border border-rule px-2 py-1 hover:border-accent cursor-pointer">
-          <span class="dark:hidden">◐ Dark</span><span class="hidden dark:inline">◑ Light</span>
+        <a href={alt} hreflang={other} lang={other} title={t(lang, 'lang.otherLabel')} class="font-mono text-xs no-underline border border-rule px-2 py-1 hover:border-accent" data-lang={other}>{t(lang, 'lang.other')}</a>
+        <button id="theme" type="button" title={t(lang, 'theme.toggle')} class="font-mono text-xs border border-rule px-2 py-1 hover:border-accent cursor-pointer">
+          <span class="dark:hidden"><span aria-hidden="true">◐ </span>{lang === 'es' ? 'Oscuro' : 'Dark'}</span><span class="hidden dark:inline"><span aria-hidden="true">◑ </span>{lang === 'es' ? 'Claro' : 'Light'}</span>
         </button>
       </nav>
     </header>
@@ -77,17 +77,14 @@ const h = home(lang);
     </footer>
     <script is:inline>
       const themeBtn = document.getElementById('theme');
-      themeBtn.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
       themeBtn.addEventListener('click', () => {
         const d = document.documentElement.classList.toggle('dark');
         localStorage.setItem('theme', d ? 'dark' : 'light');
-        themeBtn.setAttribute('aria-pressed', String(d));
       });
       // Sin preferencia guardada, seguir el tema del sistema en vivo
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
         if (localStorage.getItem('theme')) return;
         document.documentElement.classList.toggle('dark', e.matches);
-        themeBtn.setAttribute('aria-pressed', String(e.matches));
       });
       document.querySelectorAll('[data-lang]').forEach((a) =>
         a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang)),
