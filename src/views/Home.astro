@@ -37,6 +37,7 @@ const title = lang === 'es' ? `${profile.name} — Data, IA y software` : `${pro
     </ul>
     <p class="flex flex-wrap gap-3 text-sm">
       <a href="#destacados" class="group no-underline bg-accent text-bg px-4 py-2 font-medium hover:opacity-90">{t(lang, 'hero.cta')} <span class="inline-block transition-transform group-hover:translate-y-0.5">↓</span></a>
+      <a href={lang === 'es' ? '/cv/CV_Juan_Diego_Sanchez_ES.pdf' : '/cv/CV_Juan_Diego_Sanchez_EN.pdf'} download type="application/pdf" class="no-underline border border-fg px-4 py-2 hover:border-accent hover:text-accent"><span aria-hidden="true">↓ </span>{t(lang, 'hero.cv')}</a>
       <a href={`mailto:${profile.email}`} class="no-underline border border-fg px-4 py-2 hover:border-accent hover:text-accent">{t(lang, 'nav.contact')}</a>
       <a href={profile.github} class="no-underline border border-rule px-4 py-2 hover:border-accent">GitHub</a>
       <a href={profile.linkedin} class="no-underline border border-rule px-4 py-2 hover:border-accent">LinkedIn</a>
