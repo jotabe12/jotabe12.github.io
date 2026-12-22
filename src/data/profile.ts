@@ -7,7 +7,7 @@ export const profile = {
   email: 'jeydisan@gmail.com',
   github: 'https://github.com/jotabe12',
   // TODO: cambiar cuando Juan personalice la URL a ASCII (pendiente 7 del maestro)
-  linkedin: 'https://www.linkedin.com/in/juan-diego-s%C3%A1nchez-s%C3%A1nchez-b9574230a',
+  linkedin: 'https://www.linkedin.com/in/juan-diego-adrian-sanchez-sanchez/',
 };
 
 export const facts = {
